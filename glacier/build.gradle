@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+
+// The Glacier variant's source of truth is ../glacier.xml (repo root).
+// It is copied into a generated res/raw folder at build time.
+def wffResDir = layout.buildDirectory.dir("generated/wff/res")
+def copyWatchFace = tasks.register('copyWatchFace', Copy) {
+    from(rootProject.file('glacier.xml'))
+    into(wffResDir.map { it.dir('raw') })
+    rename { 'watchface.xml' }
+}
+
+android {
+    namespace = 'com.aetherrim.glacier'
+    compileSdk = 34
+
+    defaultConfig {
+        applicationId = 'com.aetherrim.glacier'
+        minSdk = 34          // WFF v2 requires Wear OS 5 (API 34)
+        targetSdk = 34
+        versionCode = 1
+        versionName = '1.0.0'
+    }
+
+    sourceSets {
+        main {
+            res.srcDir(wffResDir)
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled = true
+            shrinkResources = false
+            signingConfig = signingConfigs.getByName('debug')
+        }
+    }
+}
+
+tasks.named('preBuild').configure { dependsOn(copyWatchFace) }

@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "AetherRim"
-include ':app'
+include ':app', ':glacier'

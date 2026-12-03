@@ -58,6 +58,18 @@ Open [`preview.html`](preview.html) in any browser to test:
 
 ---
 
+## Variant: AETHER RIM Glacier
+
+`glacier.xml` (Gradle module `:glacier`, package `com.aetherrim.glacier`) is a second watch face with the **same layout**, restyled after a blue Wear OS look:
+radial navy gradient background, segmented tick-bar gauges on the rim, fan and circles, navy/steel panels, outlined seconds, and a bold `THU 03` date. Glacier Blue is the default theme.
+
+```powershell
+.\gradlew.bat :glacier:assembleRelease   # -> glacier\build\outputs\apk\release\glacier-release.apk
+```
+Both faces can be installed side by side.
+
+---
+
 ## Build & Install
 
 The repo root `watchface.xml` is the single source of truth; the Gradle build copies it into `res/raw` automatically.
@@ -65,8 +77,8 @@ The repo root `watchface.xml` is the single source of truth; the Gradle build co
 **Requirements:** JDK 17, Android SDK with `platforms;android-34` and `build-tools;34.0.0`.
 
 ```powershell
-.\gradlew.bat assembleRelease     # -> app\build\outputs\apk\release\app-release.apk
-.\gradlew.bat assembleDebug       # -> app\build\outputs\apk\debug\app-debug.apk
+.\gradlew.bat :app:assembleRelease     # -> app\build\outputs\apk\release\app-release.apk
+.\gradlew.bat :app:assembleDebug       # -> app\build\outputs\apk\debug\app-debug.apk
 ```
 
 **Install on a Wear OS 5+ watch (e.g. Galaxy Watch 4):**
