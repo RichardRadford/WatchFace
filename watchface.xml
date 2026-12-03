@@ -594,7 +594,7 @@
         <ComplicationSlot
             slotId="105"
             displayName="Middle Left Circle"
-            supportedTypes="RANGED_VALUE SHORT_TEXT EMPTY"
+            supportedTypes="RANGED_VALUE SHORT_TEXT SMALL_IMAGE EMPTY"
             x="55" y="171" width="108" height="108">
             <DefaultProviderPolicy
                 defaultSystemProvider="CHANCE_OF_PRECIPITATION"
@@ -636,6 +636,26 @@
                     </Text>
                 </PartText>
             </Complication>
+            <Complication type="SMALL_IMAGE">
+                <!-- Photo / icon cropped to the circle (e.g. favourite contact); hidden in AOD -->
+                <Group name="photo_105" x="0" y="0" width="108" height="108">
+                    <Variant mode="AMBIENT" target="alpha" value="0"/>
+                    <PartDraw x="0" y="0" width="108" height="108" renderMode="MASK">
+                        <Ellipse x="3" y="3" width="102" height="102">
+                            <Fill color="#FFFFFF"/>
+                        </Ellipse>
+                    </PartDraw>
+                    <PartImage x="3" y="3" width="102" height="102">
+                        <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+                    </PartImage>
+                </Group>
+                <PartDraw x="0" y="0" width="108" height="108">
+                    <Variant mode="AMBIENT" target="alpha" value="0"/>
+                    <Ellipse x="2" y="2" width="104" height="104">
+                        <Stroke color="[CONFIGURATION.theme_accent.1]" thickness="2"/>
+                    </Ellipse>
+                </PartDraw>
+            </Complication>
             <Complication type="EMPTY">
                 <PartDraw x="0" y="0" width="108" height="108">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
@@ -661,7 +681,7 @@
         <ComplicationSlot
             slotId="106"
             displayName="Middle Center Circle"
-            supportedTypes="RANGED_VALUE SHORT_TEXT EMPTY"
+            supportedTypes="RANGED_VALUE SHORT_TEXT SMALL_IMAGE EMPTY"
             x="171" y="171" width="108" height="108">
             <DefaultProviderPolicy
                 defaultSystemProvider="UNREAD_NOTIFICATION_COUNT"
@@ -729,6 +749,26 @@
                     </Text>
                 </PartText>
             </Complication>
+            <Complication type="SMALL_IMAGE">
+                <!-- Photo / icon cropped to the circle (e.g. favourite contact); hidden in AOD -->
+                <Group name="photo_106" x="0" y="0" width="108" height="108">
+                    <Variant mode="AMBIENT" target="alpha" value="0"/>
+                    <PartDraw x="0" y="0" width="108" height="108" renderMode="MASK">
+                        <Ellipse x="3" y="3" width="102" height="102">
+                            <Fill color="#FFFFFF"/>
+                        </Ellipse>
+                    </PartDraw>
+                    <PartImage x="3" y="3" width="102" height="102">
+                        <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+                    </PartImage>
+                </Group>
+                <PartDraw x="0" y="0" width="108" height="108">
+                    <Variant mode="AMBIENT" target="alpha" value="0"/>
+                    <Ellipse x="2" y="2" width="104" height="104">
+                        <Stroke color="[CONFIGURATION.theme_accent.0]" thickness="2"/>
+                    </Ellipse>
+                </PartDraw>
+            </Complication>
             <Complication type="EMPTY">
                 <PartDraw x="0" y="0" width="108" height="108">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
@@ -754,7 +794,7 @@
         <ComplicationSlot
             slotId="107"
             displayName="Middle Right Circle"
-            supportedTypes="RANGED_VALUE SHORT_TEXT EMPTY"
+            supportedTypes="RANGED_VALUE SHORT_TEXT SMALL_IMAGE EMPTY"
             x="287" y="171" width="108" height="108">
             <DefaultProviderPolicy
                 defaultSystemProvider="STEP_COUNT"
@@ -795,6 +835,26 @@
                         <Font family="SYNC_TO_DEVICE" size="10" weight="BOLD" color="[CONFIGURATION.theme_accent.2]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
                     </Text>
                 </PartText>
+            </Complication>
+            <Complication type="SMALL_IMAGE">
+                <!-- Photo / icon cropped to the circle (e.g. favourite contact); hidden in AOD -->
+                <Group name="photo_107" x="0" y="0" width="108" height="108">
+                    <Variant mode="AMBIENT" target="alpha" value="0"/>
+                    <PartDraw x="0" y="0" width="108" height="108" renderMode="MASK">
+                        <Ellipse x="3" y="3" width="102" height="102">
+                            <Fill color="#FFFFFF"/>
+                        </Ellipse>
+                    </PartDraw>
+                    <PartImage x="3" y="3" width="102" height="102">
+                        <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+                    </PartImage>
+                </Group>
+                <PartDraw x="0" y="0" width="108" height="108">
+                    <Variant mode="AMBIENT" target="alpha" value="0"/>
+                    <Ellipse x="2" y="2" width="104" height="104">
+                        <Stroke color="[CONFIGURATION.theme_accent.2]" thickness="2"/>
+                    </Ellipse>
+                </PartDraw>
             </Complication>
             <Complication type="EMPTY">
                 <PartDraw x="0" y="0" width="108" height="108">
