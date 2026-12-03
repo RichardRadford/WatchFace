@@ -189,9 +189,7 @@
                     <Variant mode="AMBIENT" target="alpha" value="110"/>
                     <TextCircular centerX="225" centerY="225" width="418" height="418"
                                   startAngle="277" endAngle="353" direction="CLOCKWISE" align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="10.5" weight="BOLD" color="#94A3B8">
-                            <Template>BATT %s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
-                        </Font>
+                        <Font family="SYNC_TO_DEVICE" size="10.5" weight="BOLD" color="#94A3B8"><Template>BATT %s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                     </TextCircular>
                 </PartText>
             </Complication>
@@ -201,9 +199,7 @@
                     <Variant mode="AMBIENT" target="alpha" value="110"/>
                     <TextCircular centerX="225" centerY="225" width="418" height="418"
                                   startAngle="277" endAngle="353" direction="CLOCKWISE" align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="10.5" weight="BOLD" color="#94A3B8">
-                            <Template>BATT %s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
-                        </Font>
+                        <Font family="SYNC_TO_DEVICE" size="10.5" weight="BOLD" color="#94A3B8"><Template>BATT %s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                     </TextCircular>
                 </PartText>
             </Complication>
@@ -258,9 +254,7 @@
                     <Variant mode="AMBIENT" target="alpha" value="110"/>
                     <TextCircular centerX="225" centerY="225" width="418" height="418"
                                   startAngle="7" endAngle="83" direction="CLOCKWISE" align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="10.5" weight="BOLD" color="#94A3B8">
-                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
-                        </Font>
+                        <Font family="SYNC_TO_DEVICE" size="10.5" weight="BOLD" color="#94A3B8"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                     </TextCircular>
                 </PartText>
             </Complication>
@@ -314,9 +308,7 @@
                     <Variant mode="AMBIENT" target="alpha" value="110"/>
                     <TextCircular centerX="225" centerY="225" width="418" height="418"
                                   startAngle="173" endAngle="97" direction="COUNTER_CLOCKWISE" align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="10.5" weight="BOLD" color="#94A3B8">
-                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
-                        </Font>
+                        <Font family="SYNC_TO_DEVICE" size="10.5" weight="BOLD" color="#94A3B8"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                     </TextCircular>
                 </PartText>
             </Complication>
@@ -376,9 +368,7 @@
                     <Variant mode="AMBIENT" target="alpha" value="110"/>
                     <TextCircular centerX="225" centerY="225" width="418" height="418"
                                   startAngle="263" endAngle="187" direction="COUNTER_CLOCKWISE" align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="10.5" weight="BOLD" color="#94A3B8">
-                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
-                        </Font>
+                        <Font family="SYNC_TO_DEVICE" size="10.5" weight="BOLD" color="#94A3B8"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                     </TextCircular>
                 </PartText>
             </Complication>
@@ -388,9 +378,7 @@
                     <Variant mode="AMBIENT" target="alpha" value="110"/>
                     <TextCircular centerX="225" centerY="225" width="418" height="418"
                                   startAngle="263" endAngle="187" direction="COUNTER_CLOCKWISE" align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="10.5" weight="BOLD" color="#94A3B8">
-                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
-                        </Font>
+                        <Font family="SYNC_TO_DEVICE" size="10.5" weight="BOLD" color="#94A3B8"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                     </TextCircular>
                 </PartText>
             </Complication>
@@ -417,7 +405,9 @@
         <!-- 5. TOP RADIAL FAN (Fills the upper region above the centered circles)
              Annular sector centred on (225,225): R = 60..170, 304 -> 56 deg.
              Outer edge hugs the R=178 frame ring; inner edge clears the centre circle;
-             straight edges clear the left/right circles. Gauge arc at R=132 (310 -> 410). -->
+             straight edges clear the left/right circles. Gauge arc at R=132 (310 -> 410).
+             NOTE: BoundingArc width/height = OUTER diameter, thickness grows inward;
+             the renderer clips complication content to this shape. -->
         <ComplicationSlot
             slotId="104"
             displayName="Top Radial"
@@ -428,7 +418,7 @@
                 defaultSystemProviderType="SHORT_TEXT"/>
             <BoundingArc
                 centerX="225" centerY="225"
-                width="230" height="230"
+                width="340" height="340"
                 thickness="110"
                 isRoundEdge="FALSE"
                 startAngle="304" endAngle="416"/>
@@ -476,18 +466,14 @@
                     <Variant mode="AMBIENT" target="alpha" value="100"/>
                     <TextCircular centerX="225" centerY="225" width="310" height="310"
                                   startAngle="310" endAngle="410" direction="CLOCKWISE" align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="9" weight="BOLD" color="#94A3B8">
-                            <Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template>
-                        </Font>
+                        <Font family="SYNC_TO_DEVICE" size="9" weight="BOLD" color="#94A3B8"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
                     </TextCircular>
                 </PartText>
                 <!-- Value -->
                 <PartText x="110" y="108" width="230" height="32">
                     <Variant mode="AMBIENT" target="alpha" value="130"/>
                     <Text align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="24" weight="BOLD" color="#FFFFFF">
-                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
-                        </Font>
+                        <Font family="SYNC_TO_DEVICE" size="24" weight="BOLD" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                     </Text>
                 </PartText>
             </Complication>
@@ -522,17 +508,13 @@
                     <Variant mode="AMBIENT" target="alpha" value="100"/>
                     <TextCircular centerX="225" centerY="225" width="310" height="310"
                                   startAngle="310" endAngle="410" direction="CLOCKWISE" align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="9" weight="BOLD" color="#94A3B8">
-                            <Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template>
-                        </Font>
+                        <Font family="SYNC_TO_DEVICE" size="9" weight="BOLD" color="#94A3B8"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
                     </TextCircular>
                 </PartText>
                 <PartText x="110" y="108" width="230" height="32">
                     <Variant mode="AMBIENT" target="alpha" value="130"/>
                     <Text align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="24" weight="BOLD" color="#FFFFFF">
-                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
-                        </Font>
+                        <Font family="SYNC_TO_DEVICE" size="24" weight="BOLD" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                     </Text>
                 </PartText>
             </Complication>
@@ -563,17 +545,13 @@
                     <Variant mode="AMBIENT" target="alpha" value="100"/>
                     <TextCircular centerX="225" centerY="225" width="310" height="310"
                                   startAngle="310" endAngle="410" direction="CLOCKWISE" align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="9" weight="BOLD" color="#94A3B8">
-                            <Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template>
-                        </Font>
+                        <Font family="SYNC_TO_DEVICE" size="9" weight="BOLD" color="#94A3B8"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
                     </TextCircular>
                 </PartText>
                 <PartText x="105" y="106" width="240" height="36">
                     <Variant mode="AMBIENT" target="alpha" value="130"/>
                     <Text align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="15" weight="BOLD" color="#E2E8F0">
-                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
-                        </Font>
+                        <Font family="SYNC_TO_DEVICE" size="15" weight="BOLD" color="#E2E8F0"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                     </Text>
                 </PartText>
             </Complication>
@@ -648,17 +626,13 @@
                 <PartText x="10" y="36" width="88" height="34">
                     <Variant mode="AMBIENT" target="alpha" value="130"/>
                     <Text align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="26" weight="BOLD" color="#FFFFFF">
-                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
-                        </Font>
+                        <Font family="SYNC_TO_DEVICE" size="26" weight="BOLD" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                     </Text>
                 </PartText>
                 <PartText x="17" y="75" width="74" height="18">
                     <Variant mode="AMBIENT" target="alpha" value="110"/>
                     <Text align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="10" weight="BOLD" color="[CONFIGURATION.theme_accent.1]">
-                            <Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template>
-                        </Font>
+                        <Font family="SYNC_TO_DEVICE" size="10" weight="BOLD" color="[CONFIGURATION.theme_accent.1]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
                     </Text>
                 </PartText>
             </Complication>
@@ -719,17 +693,13 @@
                 <PartText x="10" y="36" width="88" height="34">
                     <Variant mode="AMBIENT" target="alpha" value="130"/>
                     <Text align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="26" weight="BOLD" color="#FFFFFF">
-                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
-                        </Font>
+                        <Font family="SYNC_TO_DEVICE" size="26" weight="BOLD" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                     </Text>
                 </PartText>
                 <PartText x="17" y="75" width="74" height="18">
                     <Variant mode="AMBIENT" target="alpha" value="110"/>
                     <Text align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="10" weight="BOLD" color="[CONFIGURATION.theme_accent.0]">
-                            <Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template>
-                        </Font>
+                        <Font family="SYNC_TO_DEVICE" size="10" weight="BOLD" color="[CONFIGURATION.theme_accent.0]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
                     </Text>
                 </PartText>
             </Complication>
@@ -749,17 +719,13 @@
                 <PartText x="10" y="36" width="88" height="34">
                     <Variant mode="AMBIENT" target="alpha" value="130"/>
                     <Text align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="26" weight="BOLD" color="#FFFFFF">
-                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
-                        </Font>
+                        <Font family="SYNC_TO_DEVICE" size="26" weight="BOLD" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                     </Text>
                 </PartText>
                 <PartText x="17" y="75" width="74" height="18">
                     <Variant mode="AMBIENT" target="alpha" value="110"/>
                     <Text align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="10" weight="BOLD" color="[CONFIGURATION.theme_accent.0]">
-                            <Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template>
-                        </Font>
+                        <Font family="SYNC_TO_DEVICE" size="10" weight="BOLD" color="[CONFIGURATION.theme_accent.0]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
                     </Text>
                 </PartText>
             </Complication>
@@ -820,17 +786,13 @@
                 <PartText x="10" y="36" width="88" height="34">
                     <Variant mode="AMBIENT" target="alpha" value="130"/>
                     <Text align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="26" weight="BOLD" color="#FFFFFF">
-                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template>
-                        </Font>
+                        <Font family="SYNC_TO_DEVICE" size="26" weight="BOLD" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                     </Text>
                 </PartText>
                 <PartText x="17" y="75" width="74" height="18">
                     <Variant mode="AMBIENT" target="alpha" value="110"/>
                     <Text align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="10" weight="BOLD" color="[CONFIGURATION.theme_accent.2]">
-                            <Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template>
-                        </Font>
+                        <Font family="SYNC_TO_DEVICE" size="10" weight="BOLD" color="[CONFIGURATION.theme_accent.2]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
                     </Text>
                 </PartText>
             </Complication>
@@ -860,15 +822,9 @@
         <PartText x="45" y="288" width="360" height="62">
             <Variant mode="AMBIENT" target="alpha" value="0"/>
             <Text align="CENTER">
-                <Font family="SYNC_TO_DEVICE" size="60" weight="EXTRA_BOLD" color="[CONFIGURATION.theme_accent.0]">
-                    <Template>%s<Parameter expression="[HOUR_0_23_Z]"/></Template>
-                </Font>
-                <Font family="SYNC_TO_DEVICE" size="60" weight="EXTRA_BOLD" color="[CONFIGURATION.theme_accent.0]">
-                    <Template>:%s<Parameter expression="[MINUTE_Z]"/></Template>
-                </Font>
-                <Font family="SYNC_TO_DEVICE" size="36" weight="BOLD" color="[CONFIGURATION.theme_accent.0]">
-                    <Template>:%s<Parameter expression="[SECOND_Z]"/></Template>
-                </Font>
+                <Font family="SYNC_TO_DEVICE" size="60" weight="EXTRA_BOLD" color="[CONFIGURATION.theme_accent.0]"><Template>%s<Parameter expression="[HOUR_0_23_Z]"/></Template></Font>
+                <Font family="SYNC_TO_DEVICE" size="60" weight="EXTRA_BOLD" color="[CONFIGURATION.theme_accent.0]"><Template>:%s<Parameter expression="[MINUTE_Z]"/></Template></Font>
+                <Font family="SYNC_TO_DEVICE" size="36" weight="BOLD" color="[CONFIGURATION.theme_accent.0]"><Template>:%s<Parameter expression="[SECOND_Z]"/></Template></Font>
             </Text>
         </PartText>
 
@@ -876,12 +832,8 @@
         <PartText x="45" y="288" width="360" height="62" alpha="0">
             <Variant mode="AMBIENT" target="alpha" value="130"/>
             <Text align="CENTER">
-                <Font family="SYNC_TO_DEVICE" size="60" weight="EXTRA_BOLD" color="[CONFIGURATION.theme_accent.0]">
-                    <Template>%s<Parameter expression="[HOUR_0_23_Z]"/></Template>
-                </Font>
-                <Font family="SYNC_TO_DEVICE" size="60" weight="EXTRA_BOLD" color="[CONFIGURATION.theme_accent.0]">
-                    <Template>:%s<Parameter expression="[MINUTE_Z]"/></Template>
-                </Font>
+                <Font family="SYNC_TO_DEVICE" size="60" weight="EXTRA_BOLD" color="[CONFIGURATION.theme_accent.0]"><Template>%s<Parameter expression="[HOUR_0_23_Z]"/></Template></Font>
+                <Font family="SYNC_TO_DEVICE" size="60" weight="EXTRA_BOLD" color="[CONFIGURATION.theme_accent.0]"><Template>:%s<Parameter expression="[MINUTE_Z]"/></Template></Font>
             </Text>
         </PartText>
 
@@ -889,9 +841,7 @@
         <PartText x="145" y="350" width="160" height="24">
             <Variant mode="AMBIENT" target="alpha" value="115"/>
             <Text align="CENTER">
-                <Font family="SYNC_TO_DEVICE" size="11.5" weight="BOLD" color="#A9B6C8">
-                    <Upper><Template>%s · %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY_Z]"/><Parameter expression="[MONTH_S]"/></Template></Upper>
-                </Font>
+                <Font family="SYNC_TO_DEVICE" size="11.5" weight="BOLD" color="#A9B6C8"><Upper><Template>%s · %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY_Z]"/><Parameter expression="[MONTH_S]"/></Template></Upper></Font>
             </Text>
         </PartText>
 
