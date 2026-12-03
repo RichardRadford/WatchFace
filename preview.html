@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AETHER RIM — Stealth Minimalist Digital Watch Face (Galaxy Watch 4)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@300;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #07090d;
+      --card-bg: rgba(17, 21, 29, 0.88);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --text-main: #f1f5f9;
+      --text-dim: #8592a6;
+
+      /* Active Theme Accents */
+      --accent: #38e1d2;
+      --accent-secondary: #8fb8ff;
+      --accent-warm: #e2b874;
+      --accent-glow: rgba(56, 225, 210, 0.28);
+      --accent-soft: rgba(56, 225, 210, 0.12);
+      --accent-aura: rgba(56, 225, 210, 0.07);
+
+      /* Watch Face Tokens */
+      --hour-color: #ffffff;
+      --time-hour-fill: var(--accent);
+      --hour-stroke: none;
+      --minute-color: var(--accent);
+      --minute-stroke: none;
+      --date-color: #a9b6c8;
+      --date-bg: rgba(16, 22, 32, 0.9);
+      --date-border: rgba(255, 255, 255, 0.09);
+      --rim-text: #94a3b8;
+      --rim-subtext: #56647a;
+      --track-bg: #111620;
+      --tick-major: #343e4f;
+      --tick-minor: #171d27;
+      --divider-color: #252e3d;
+      --inner-ring: #10151e;
+      --aod-opacity-hide: 1;
+      --aod-dim: 1;
+    }
+
+    /* Ambient / Stealth AOD Theme override (<3% OPR, zero ghosting) */
+    body.aod-mode {
+      --hour-color: #6b798e;
+      --time-hour-fill: rgba(128, 142, 163, 0.04);
+      --hour-stroke: #768499;
+      --minute-color: rgba(74, 88, 108, 0.04);
+      --minute-stroke: #465468;
+      --date-color: #465366;
+      --date-bg: #000000;
+      --date-border: #171e29;
+      --rim-text: #3d4859;
+      --rim-subtext: #252d3a;
+      --track-bg: #070a0e;
+      --tick-major: #1b222d;
+      --tick-minor: #000000;
+      --divider-color: #161c26;
+      --inner-ring: #000000;
+      --accent-aura: rgba(0, 0, 0, 0);
+      --aod-opacity-hide: 0;
+      --aod-dim: 0.45;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      background-image:
+        radial-gradient(circle at 30% 25%, var(--accent-aura), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.025), transparent 50%);
+      color: var(--text-main);
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 20px;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .header-badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .header h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #ffffff 35%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 5px;
+    }
+
+    .header p {
+      color: var(--text-dim);
+      font-size: 13px;
+      letter-spacing: 0.4px;
+    }
+
+    .main-container {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 56px;
+      flex-wrap: wrap;
+    }
+
+    /* Galaxy Watch 4 Hardware Assembly */
+    .watch-assembly {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 26px 0;
+    }
+
+    .watch-lug {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 196px;
+      height: 44px;
+      background: linear-gradient(90deg, #12151b 0%, #2b303a 20%, #3b424f 50%, #2b303a 80%, #12151b 100%);
+      z-index: 0;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.14), 0 10px 25px rgba(0, 0, 0, 0.7);
+    }
+
+    .watch-lug-top {
+      top: 0;
+      border-radius: 18px 18px 0 0;
+      clip-path: polygon(10% 0%, 90% 0%, 100% 100%, 0% 100%);
+    }
+
+    .watch-lug-bottom {
+      bottom: 0;
+      border-radius: 0 0 18px 18px;
+      clip-path: polygon(0% 0%, 100% 0%, 90% 100%, 10% 100%);
+    }
+
+    .watch-strap {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 148px;
+      height: 24px;
+      background: repeating-linear-gradient(
+        0deg,
+        #0f1217,
+        #0f1217 3px,
+        #151920 3px,
+        #151920 6px
+      );
+      z-index: 0;
+      border-left: 1px solid rgba(255, 255, 255, 0.05);
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .watch-strap-top { top: -18px; border-radius: 6px 6px 0 0; }
+    .watch-strap-bottom { bottom: -18px; border-radius: 0 0 6px 6px; }
+
+    .watch-case {
+      width: 486px;
+      height: 486px;
+      background:
+        radial-gradient(circle at 30% 25%, #373d49 0%, #1d2129 52%, #0e1015 88%, #07080b 100%);
+      border-radius: 50%;
+      position: relative;
+      z-index: 1;
+      padding: 18px;
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(255, 255, 255, 0.07),
+        inset 0 2px 5px rgba(255, 255, 255, 0.2),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Inner Chamfered Bezel Ring */
+    .watch-case::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: radial-gradient(circle at 50% 50%, transparent 67%, rgba(0, 0, 0, 0.45) 100%);
+      pointer-events: none;
+    }
+
+    /* Galaxy Watch 4 Angled Side Buttons (~2 o'clock & ~4 o'clock) */
+    .watch-button {
+      position: absolute;
+      width: 11px;
+      height: 44px;
+      background: linear-gradient(90deg, #1b1f27 0%, #48505e 45%, #22262f 100%);
+      border-radius: 4px;
+      box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+      z-index: 0;
+    }
+
+    .watch-button-top {
+      right: 17px;
+      top: 98px;
+      transform: rotate(-30deg);
+    }
+
+    .watch-button-bottom {
+      right: 17px;
+      bottom: 98px;
+      transform: rotate(30deg);
+    }
+
+    /* Screen Bezel Ring */
+    .watch-bezel {
+      width: 450px;
+      height: 450px;
+      border-radius: 50%;
+      background: #000000;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 2px #050608,
+        inset 0 0 16px rgba(0, 0, 0, 0.98);
+    }
+
+    /* Subtle Sapphire Glass Reflection */
+    .glass-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.065) 0%,
+        rgba(255, 255, 255, 0.015) 32%,
+        transparent 52%,
+        rgba(255, 255, 255, 0.02) 100%
+      );
+      pointer-events: none;
+      z-index: 3;
+      transition: opacity 0.3s ease;
+    }
+
+    .glass-sheen.hidden {
+      opacity: 0;
+    }
+
+    .watch-screen {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      background: #000000;
+    }
+
+    svg.watch-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Controls Panel */
+    .controls-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 24px;
+      width: 350px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .control-row-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .control-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--text-dim);
+    }
+
+    /* Theme Color Buttons */
+    .theme-picker {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .theme-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+
+    .theme-btn:hover {
+      transform: scale(1.12);
+    }
+
+    .theme-btn.active {
+      border-color: #ffffff;
+      transform: scale(1.16);
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+
+    /* Segmented Controls */
+    .segmented {
+      display: flex;
+      background: #0a0d13;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .segment-btn {
+      flex: 1;
+      padding: 7px 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dim);
+      background: transparent;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .segment-btn:hover {
+      color: var(--text-main);
+    }
+
+    .segment-btn.active {
+      background: #1d2432;
+      color: #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .feature-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .specs-list {
+      list-style: none;
+      font-size: 12px;
+      color: var(--text-dim);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .specs-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.07);
+      padding-bottom: 5px;
+    }
+
+    .specs-list li span:last-child {
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+
+    .specs-list li span.accent-val {
+      color: var(--accent);
+    }
+
+    .panel-note {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.5;
+      padding-top: 2px;
+    }
+
+    /* Smooth transitions on SVG elements */
+    .watch-svg text,
+    .watch-svg path,
+    .watch-svg rect,
+    .watch-svg line,
+    .watch-svg circle {
+      transition: fill 0.28s ease, stroke 0.28s ease, opacity 0.28s ease;
+    }
+
+    body.aod-mode .active-only {
+      opacity: 0;
+    }
+
+    body.aod-mode .dim-in-aod {
+      opacity: 0.55;
+    }
+
+    body.aod-mode .aod-hide {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-badge">Wear OS 3–5 · WFF 450×450 AMOLED</div>
+    <h1>AETHER RIM</h1>
+    <p>Stealth Minimalist Watch Face · Concentric Precision Telemetry</p>
+  </div>
+
+  <div class="main-container">
+
+    <!-- Watch Hardware Mockup -->
+    <div class="watch-assembly">
+      <div class="watch-strap watch-strap-top"></div>
+      <div class="watch-lug watch-lug-top"></div>
+      <div class="watch-strap watch-strap-bottom"></div>
+      <div class="watch-lug watch-lug-bottom"></div>
+
+      <div class="watch-case">
+        <div class="watch-button watch-button-top"></div>
+        <div class="watch-button watch-button-bottom"></div>
+
+        <div class="watch-bezel">
+          <div class="glass-sheen" id="glassSheen"></div>
+          <div class="watch-screen" id="watchScreen">
+            <svg class="watch-svg" viewBox="0 0 450 450" id="watchSvg">
+              <defs>
+                <!-- Soft center radial aura (Active mode only) -->
+                <radialGradient id="centerAura" cx="50%" cy="50%" r="42%">
+                  <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.085" />
+                  <stop offset="60%" stop-color="var(--accent)" stop-opacity="0.02" />
+                  <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+                </radialGradient>
+
+                <filter id="subtleGlow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="2.2" result="blur" />
+                  <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                </filter>
+
+                <!-- 4 Concentric Curved Text Paths at exact R=197.5 around (225, 225) -->
+                <!-- Generated by JS polar helper to guarantee exact circular geometry -->
+                <path id="pathRimQ4" fill="none" />
+                <path id="pathRimQ1" fill="none" />
+                <path id="pathRimQ3" fill="none" />
+                <path id="pathRimQ2" fill="none" />
+                <!-- Top Radial Complication Curved Text Paths -->
+                <path id="pathTopTitle" fill="none" />
+                <path id="pathTopSub" fill="none" />
+              </defs>
+
+              <!-- AMOLED Pure Pitch Black Background -->
+              <rect width="450" height="450" fill="#000000" />
+              <circle class="active-only" cx="225" cy="225" r="182" fill="url(#centerAura)" />
+
+              <!-- Subtle Inner Stealth Frame Ring (R=178) -->
+              <circle class="active-only" cx="225" cy="225" r="178"
+                      fill="none" stroke="var(--inner-ring)" stroke-width="1" stroke-dasharray="2 4" />
+
+              <!-- Architectural Quadrant Dividers at 12, 3, 6, 9 -->
+              <g id="quadrantDividers" stroke="var(--divider-color)" stroke-width="1.6" stroke-linecap="round">
+                <line x1="225" y1="8" x2="225" y2="37" />
+                <line x1="413" y1="225" x2="442" y2="225" />
+                <line x1="225" y1="413" x2="225" y2="442" />
+                <line x1="8" y1="225" x2="37" y2="225" />
+              </g>
+
+              <!-- ================= 4 CONCENTRIC RIM QUADRANTS ================= -->
+              <!-- Text sits at R=209 (dominant-baseline=central); Progress track sits cleanly inside at R=192 -->
+
+              <!-- 1. QUADRANT 4 (Top-Left: 9:00 - 12:00): Watch Battery -->
+              <g id="compRimQ4">
+                <path id="trackBgWatch" class="active-only" fill="none" stroke="var(--track-bg)" stroke-width="2.6" stroke-linecap="round" />
+                <path id="trackFillWatch" class="dim-in-aod" fill="none" stroke="var(--accent)" stroke-width="2.8" stroke-linecap="round" />
+                <circle id="trackDotWatch" class="active-only" r="2.6" fill="#ffffff" filter="url(#subtleGlow)" />
+
+
+                <text font-family="'JetBrains Mono', 'SF Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="0.9" dominant-baseline="central">
+                  <textPath href="#pathRimQ4" startOffset="50%" text-anchor="middle" id="textQ4">
+                    <tspan fill="var(--accent)">W</tspan> <tspan fill="var(--hour-color)">84%</tspan> <tspan fill="var(--rim-subtext)">·</tspan> <tspan fill="var(--accent-secondary)">P</tspan> <tspan fill="var(--hour-color)">76%</tspan>
+                  </textPath>
+                </text>
+              </g>
+
+              <!-- 2. QUADRANT 1 (Top-Right: 12:00 - 3:00): Calendar Next Agenda -->
+              <g id="compRimQ1">
+                <path id="trackBgQ1" class="active-only" fill="none" stroke="var(--track-bg)" stroke-width="2.6" stroke-linecap="round" />
+                <path id="trackFillQ1" class="dim-in-aod" fill="none" stroke="var(--accent-secondary)" stroke-width="2.8" stroke-linecap="round" />
+                <circle id="trackDotQ1" class="active-only" r="2.6" fill="var(--accent-secondary)" />
+                <text font-family="'JetBrains Mono', 'SF Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1" dominant-baseline="central">
+                  <textPath href="#pathRimQ1" startOffset="50%" text-anchor="middle" id="textQ1">
+                    <tspan fill="var(--accent)">14:30</tspan> <tspan fill="var(--hour-color)">TEAM REVIEW</tspan> <tspan fill="var(--rim-subtext)">· 45M</tspan>
+                  </textPath>
+                </text>
+              </g>
+
+              <!-- 3. QUADRANT 3 (Bottom-Left: 9:00 - 6:00): Weather & Temp (100% UPRIGHT) -->
+              <g id="compRimQ3">
+                <path id="trackBgQ3" class="active-only" fill="none" stroke="var(--track-bg)" stroke-width="2.6" stroke-linecap="round" />
+                <path id="trackFillQ3" class="dim-in-aod" fill="none" stroke="var(--accent)" stroke-width="2.8" stroke-linecap="round" />
+                <circle id="trackDotQ3" class="active-only" r="2.6" fill="#ffffff" />
+                <text font-family="'JetBrains Mono', 'SF Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1" dominant-baseline="central">
+                  <textPath href="#pathRimQ3" startOffset="50%" text-anchor="middle" id="textQ3">
+                    <tspan fill="var(--hour-color)">21°C</tspan> <tspan fill="var(--accent)">CLEAR</tspan> <tspan fill="var(--rim-subtext)">· H24 L16</tspan>
+                  </textPath>
+                </text>
+              </g>
+
+              <!-- 4. QUADRANT 2 (Bottom-Right: 6:00 - 3:00): Solar / Sunset (100% UPRIGHT) -->
+              <g id="compRimQ2">
+                <path id="trackBgQ2" class="active-only" fill="none" stroke="var(--track-bg)" stroke-width="2.6" stroke-linecap="round" />
+                <path id="trackFillQ2" class="dim-in-aod" fill="none" stroke="var(--accent-warm)" stroke-width="2.8" stroke-linecap="round" />
+                <circle id="trackDotQ2" class="active-only" r="2.6" fill="var(--accent-warm)" />
+                <text font-family="'JetBrains Mono', 'SF Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1" dominant-baseline="central">
+                  <textPath href="#pathRimQ2" startOffset="50%" text-anchor="middle" id="textQ2">
+                    <tspan fill="var(--accent-warm)">SUNSET</tspan> <tspan fill="var(--hour-color)">18:42</tspan> <tspan fill="var(--rim-subtext)">· 3H 14M</tspan>
+                  </textPath>
+                </text>
+              </g>
+
+              <!-- ================= CENTER STEALTH DIGITAL TIME CORE ================= -->
+              <!-- Optically centered around (225, 225) -->
+              <g id="layoutCenter">
+                <!-- Top Radial Complication Arch (Slot 104: Fills upper crescent above centered circles) -->
+                <g id="compTopRadial">
+                  <path id="topRadialSector" class="active-only" fill="#090d14" stroke="#18202c" stroke-width="1.2" stroke-linejoin="round" />
+                  <text font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" letter-spacing="1.2" dominant-baseline="central">
+                    <textPath href="#pathTopTitle" startOffset="50%" text-anchor="middle" id="topRadialTitle" fill="var(--rim-text)">
+                      AIR QUALITY · 1016 hPa
+                    </textPath>
+                  </text>
+                  <path id="topRadialBg" class="active-only" fill="none" stroke="var(--track-bg)" stroke-width="5.5" stroke-linecap="round" />
+                  <g id="topRadialTicks" class="active-only"></g>
+                  <path id="topRadialFill" class="dim-in-aod" fill="none" stroke="var(--accent)" stroke-width="5.5" stroke-linecap="round" />
+                  <circle id="topRadialDot" class="active-only" r="3.2" fill="#ffffff" filter="url(#subtleGlow)" />
+                  <text id="topRadialVal" x="225" y="134"
+                        fill="var(--hour-color)"
+                        font-family="'Outfit', sans-serif"
+                        font-size="24" font-weight="700" letter-spacing="0.5" text-anchor="middle">24 · GOOD</text>
+                  <text font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700" letter-spacing="0.6" dominant-baseline="central">
+                    <textPath href="#pathTopSub" startOffset="50%" text-anchor="middle" id="topRadialSub" fill="var(--rim-subtext)">
+                      BARO STEADY · CLEAN
+                    </textPath>
+                  </text>
+                </g>
+
+                <!-- 3 Middle Circular Complications (Vertically Centered at cy = 225, r = 54, filling the inner width) -->
+                <!-- Left Circle (Slot 105: Humidity) -->
+                <g id="compCircleLeft" transform="translate(109, 225)">
+                  <circle class="active-only" cx="0" cy="0" r="54" fill="#090d14" stroke="#18202c" stroke-width="1" />
+                  <path id="cBgLeft" class="active-only" fill="none" stroke="var(--track-bg)" stroke-width="3.8" stroke-linecap="round" />
+                  <path id="cFillLeft" class="dim-in-aod" fill="none" stroke="var(--accent-secondary)" stroke-width="3.8" stroke-linecap="round" />
+                  <circle id="cDotLeft" class="active-only" r="2.6" fill="#ffffff" />
+                  <text id="cSubLeft" x="0" y="-24" fill="var(--rim-subtext)" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700" letter-spacing="1" text-anchor="middle">RH</text>
+                  <text id="cValLeft" x="0" y="5" fill="var(--hour-color)" font-family="'Outfit', sans-serif" font-size="27" font-weight="700" text-anchor="middle">48%</text>
+                  <text id="cLblLeft" x="0" y="39" fill="var(--accent-secondary)" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="1.2" text-anchor="middle">HUM</text>
+                </g>
+
+                <!-- Center Circle (Slot 106: UV Index) -->
+                <g id="compCircleCenter" transform="translate(225, 225)">
+                  <circle class="active-only" cx="0" cy="0" r="54" fill="#090d14" stroke="#18202c" stroke-width="1" />
+                  <path id="cBgCenter" class="active-only" fill="none" stroke="var(--track-bg)" stroke-width="3.8" stroke-linecap="round" />
+                  <path id="cFillCenter" class="dim-in-aod" fill="none" stroke="var(--accent)" stroke-width="3.8" stroke-linecap="round" />
+                  <circle id="cDotCenter" class="active-only" r="2.6" fill="#ffffff" filter="url(#subtleGlow)" />
+                  <text id="cSubCenter" x="0" y="-24" fill="var(--rim-subtext)" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700" letter-spacing="1" text-anchor="middle">MOD</text>
+                  <text id="cValCenter" x="0" y="5" fill="var(--hour-color)" font-family="'Outfit', sans-serif" font-size="27" font-weight="700" text-anchor="middle">03</text>
+                  <text id="cLblCenter" x="0" y="39" fill="var(--accent)" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="1.2" text-anchor="middle">UV</text>
+                </g>
+
+                <!-- Right Circle (Slot 107: Wind) -->
+                <g id="compCircleRight" transform="translate(341, 225)">
+                  <circle class="active-only" cx="0" cy="0" r="54" fill="#090d14" stroke="#18202c" stroke-width="1" />
+                  <path id="cBgRight" class="active-only" fill="none" stroke="var(--track-bg)" stroke-width="3.8" stroke-linecap="round" />
+                  <path id="cFillRight" class="dim-in-aod" fill="none" stroke="var(--accent-warm)" stroke-width="3.8" stroke-linecap="round" />
+                  <circle id="cDotRight" class="active-only" r="2.6" fill="#ffffff" />
+                  <text id="cSubRight" x="0" y="-24" fill="var(--rim-subtext)" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700" letter-spacing="1" text-anchor="middle">NW</text>
+                  <text id="cValRight" x="0" y="5" fill="var(--hour-color)" font-family="'Outfit', sans-serif" font-size="27" font-weight="700" text-anchor="middle">14</text>
+                  <text id="cLblRight" x="0" y="39" fill="var(--accent-warm)" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="1.2" text-anchor="middle">WIND</text>
+                </g>
+
+                <!-- Single-Line Digital Time with Seconds at Bottom -->
+                <text id="singleLineTime" x="225" y="340"
+                      font-size="60"
+                      font-weight="800"
+                      font-family="'Outfit', -apple-system, 'SF Pro Display', sans-serif"
+                      letter-spacing="-2px"
+                      style="font-variant-numeric: tabular-nums;"
+                      text-anchor="middle"><tspan id="stackedHours" fill="var(--time-hour-fill)" stroke="var(--hour-stroke)" stroke-width="2" stroke-linejoin="round">10</tspan><tspan id="timeColon" fill="var(--accent)" stroke="var(--minute-stroke)" stroke-width="1.6">:</tspan><tspan id="stackedMinutes" fill="var(--minute-color)" stroke="var(--minute-stroke)" stroke-width="2" stroke-linejoin="round">42</tspan><tspan id="timeSeconds" class="aod-hide" font-size="36" font-weight="700" fill="var(--accent)" dx="2">:18</tspan></text>
+
+                <!-- Day / Date Below Time -->
+                <text id="dateText" x="225" y="366"
+                      fill="var(--date-color)"
+                      font-family="'JetBrains Mono', monospace"
+                      font-size="11" font-weight="700" letter-spacing="2" text-anchor="middle">
+                  THU · 03 DEC
+                </text>
+              </g>
+
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Customization Panel -->
+    <div class="controls-card">
+      <div class="control-row-header">
+        <span class="control-title">Theme Palette</span>
+        <span class="feature-pill" id="oprBadge">ACTIVE · ~8.2% OPR</span>
+      </div>
+
+      <div class="theme-picker">
+        <button class="theme-btn active" style="background: #38e1d2;" data-theme="cyan" title="Arctic Cyan"></button>
+        <button class="theme-btn" style="background: #4f9cff;" data-theme="blue" title="Sapphire Blue"></button>
+        <button class="theme-btn" style="background: #e2c391;" data-theme="titanium" title="Titanium Champagne"></button>
+        <button class="theme-btn" style="background: #ff9f1c;" data-theme="amber" title="Phosphor Amber"></button>
+        <button class="theme-btn" style="background: #e5e7eb;" data-theme="mono" title="Stealth Monochrome"></button>
+        <button class="theme-btn" style="background: #10b981;" data-theme="emerald" title="Matrix Emerald"></button>
+      </div>
+
+      <div class="two-col">
+        <div class="control-group">
+          <span class="control-title">Display Mode</span>
+          <div class="segmented">
+            <button class="segment-btn active" id="btnActive">Active</button>
+            <button class="segment-btn" id="btnAod">AOD</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-title">Clock Format</span>
+          <div class="segmented">
+            <button class="segment-btn active" id="btn24h">24H</button>
+            <button class="segment-btn" id="btn12h">12H</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-title">Time Preview</span>
+        <div class="segmented">
+          <button class="segment-btn active" data-time="live">Live</button>
+          <button class="segment-btn" data-time="10:42">10:42</button>
+          <button class="segment-btn" data-time="00:08">00:08</button>
+          <button class="segment-btn" data-time="19:54">19:54</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-title">Telemetry Scenario</span>
+        <div class="segmented">
+          <button class="segment-btn active" data-scenario="standard">Nominal</button>
+          <button class="segment-btn" data-scenario="low">Low PWR</button>
+          <button class="segment-btn" data-scenario="charging">Charge</button>
+          <button class="segment-btn" data-scenario="night">Night</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-title">Hardware Framing</span>
+        <div class="segmented">
+          <button class="segment-btn active" id="btnGlassOn">Sapphire Sheen</button>
+          <button class="segment-btn" id="btnGlassOff">Raw OLED</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-title">Architecture Specs</span>
+        <ul class="specs-list">
+          <li><span>Interior Layout</span> <span>Radial Top · Centered Circles · Time</span></li>
+          <li><span>Power Quadrant (Q4)</span> <span class="accent-val">Watch Battery · Full Arc</span></li>
+          <li><span>Time Readout</span> <span>HH:MM:SS Active · HH:MM AOD</span></li>
+          <li><span>Theme Palette</span> <span>6 AMOLED Accents (incl. Blue)</span></li>
+        </ul>
+      </div>
+
+      <div class="panel-note">
+        Watch Face Format allows at most 8 complication slots: 4 rim quadrants, the top radial fan and 3 centred circles.
+        </div>
+    </div>
+
+  </div>
+
+  <script>
+    const CX = 225, CY = 225;
+
+    function polarAt(cx, cy, r, deg) {
+      const rad = (deg * Math.PI) / 180;
+      return {
+        x: +(cx + r * Math.sin(rad)).toFixed(2),
+        y: +(cy - r * Math.cos(rad)).toFixed(2)
+      };
+    }
+
+    function describeArcAt(cx, cy, r, startDeg, endDeg, sweepFlag) {
+      const p1 = polarAt(cx, cy, r, startDeg);
+      const p2 = polarAt(cx, cy, r, endDeg);
+      let diff = sweepFlag === 1 ? (endDeg - startDeg) : (startDeg - endDeg);
+      if (diff < 0) diff += 360;
+      const largeArc = diff > 180 ? 1 : 0;
+      return `M ${p1.x},${p1.y} A ${r},${r} 0 ${largeArc},${sweepFlag} ${p2.x},${p2.y}`;
+    }
+
+    function polar(r, deg) {
+      return polarAt(CX, CY, r, deg);
+    }
+
+    function describeArc(r, startDeg, endDeg, sweepFlag) {
+      return describeArcAt(CX, CY, r, startDeg, endDeg, sweepFlag);
+    }
+
+    function describeAnnularSector(cx, cy, rInner, rOuter, startDeg, endDeg) {
+      const o1 = polarAt(cx, cy, rOuter, startDeg);
+      const o2 = polarAt(cx, cy, rOuter, endDeg);
+      const i2 = polarAt(cx, cy, rInner, endDeg);
+      const i1 = polarAt(cx, cy, rInner, startDeg);
+      let diff = endDeg - startDeg;
+      if (diff < 0) diff += 360;
+      const largeArc = diff > 180 ? 1 : 0;
+      return `M ${o1.x},${o1.y} A ${rOuter},${rOuter} 0 ${largeArc},1 ${o2.x},${o2.y} L ${i2.x},${i2.y} A ${rInner},${rInner} 0 ${largeArc},0 ${i1.x},${i1.y} Z`;
+    }
+
+    // Setup Top Radial Complication Fan (304° -> 56°, R=60..170)
+    // Fills the full upper region: outer edge hugs the R=178 frame ring, inner edge
+    // clears the centered middle circle (r=44), side edges clear the left/right circles.
+    const TOP_START = 304, TOP_END = 416;            // sector bounds
+    const TOP_G_START = 310, TOP_G_SPAN = 100;       // gauge bounds (310 -> 410)
+    const R_TOP_GAUGE = 132;
+    document.getElementById('topRadialSector').setAttribute('d', describeAnnularSector(CX, CY, 60, 170, TOP_START, TOP_END));
+    document.getElementById('pathTopTitle').setAttribute('d', describeArc(155, TOP_G_START, TOP_G_START + TOP_G_SPAN, 1));
+    document.getElementById('pathTopSub').setAttribute('d', describeArc(74, 306, 414, 1));
+    document.getElementById('topRadialBg').setAttribute('d', describeArc(R_TOP_GAUGE, TOP_G_START, TOP_G_START + TOP_G_SPAN, 1));
+
+    const topRadialTicks = document.getElementById('topRadialTicks');
+    for (let i = 0; i <= 4; i++) {
+      const deg = TOP_G_START + i * (TOP_G_SPAN / 4);
+      const p1 = polar(R_TOP_GAUGE - 9, deg);
+      const p2 = polar(R_TOP_GAUGE + 9, deg);
+      const tick = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      tick.setAttribute('x1', p1.x);
+      tick.setAttribute('y1', p1.y);
+      tick.setAttribute('x2', p2.x);
+      tick.setAttribute('y2', p2.y);
+      tick.setAttribute('stroke', '#1e2736');
+      tick.setAttribute('stroke-width', '1.4');
+      tick.setAttribute('stroke-linecap', 'round');
+      topRadialTicks.appendChild(tick);
+    }
+
+    // Setup 3 Middle Circular Complication Gauge Backgrounds (270° arc: 225° -> 135° CW)
+    const R_SUBDIAL = 47;
+    ['cBgLeft', 'cBgCenter', 'cBgRight'].forEach(id => {
+      document.getElementById(id).setAttribute('d', describeArcAt(0, 0, R_SUBDIAL, 225, 495, 1));
+    });
+
+    // 1. Setup Exact Concentric Rim Text Paths (R = 209, expanded without outer ticks)
+    const R_TEXT = 209;
+    document.getElementById('pathRimQ4').setAttribute('d', describeArc(R_TEXT, 277, 353, 1));
+    document.getElementById('pathRimQ1').setAttribute('d', describeArc(R_TEXT, 7, 83, 1));
+    document.getElementById('pathRimQ3').setAttribute('d', describeArc(R_TEXT, 263, 187, 0));
+    document.getElementById('pathRimQ2').setAttribute('d', describeArc(R_TEXT, 173, 97, 0));
+
+    // 2. Setup Inner Precision Track Backgrounds (R = 192)
+    // Q4: Watch battery across the full quadrant (277..353)
+    const R_TRACK = 192;
+    document.getElementById('trackBgWatch').setAttribute('d', describeArc(R_TRACK, 277, 353, 1));
+    document.getElementById('trackBgQ1').setAttribute('d', describeArc(R_TRACK, 7, 83, 1));
+    document.getElementById('trackBgQ3').setAttribute('d', describeArc(R_TRACK, 263, 187, 0));
+    document.getElementById('trackBgQ2').setAttribute('d', describeArc(R_TRACK, 173, 97, 0));
+
+    // 4. Scenario Data & Track Fill Updater
+    const scenarios = {
+      standard: {
+        watchPct: 0.84, watchColor: null,
+        q4Html: '<tspan fill="var(--accent)">BATT</tspan> <tspan fill="var(--hour-color)">84%</tspan>',
+        q1Pct: 0.62,
+        q1Html: '<tspan fill="var(--accent)">14:30</tspan> <tspan fill="var(--hour-color)">TEAM REVIEW</tspan> <tspan fill="var(--rim-subtext)">· 45M</tspan>',
+        q3Pct: 0.63,
+        q3Html: '<tspan fill="var(--hour-color)">21°C</tspan> <tspan fill="var(--accent)">CLEAR</tspan> <tspan fill="var(--rim-subtext)">· H24 L16</tspan>',
+        q2Pct: 0.72,
+        q2Html: '<tspan fill="var(--accent-warm)">SUNSET</tspan> <tspan fill="var(--hour-color)">18:42</tspan> <tspan fill="var(--rim-subtext)">· 3H 14M</tspan>',
+        topTitle: 'AIR QUALITY · 1016 hPa',
+        topVal: '24 · GOOD',
+        topSub: 'BARO STEADY · CLEAN',
+        topPct: 0.78,
+        topColor: null,
+        cLeft: { pct: 0.48, sub: 'RH', val: '48%', lbl: 'HUM' },
+        cCenter: { pct: 0.30, sub: 'MOD', val: '03', lbl: 'UV' },
+        cRight: { pct: 0.35, sub: 'NW', val: '14', lbl: 'WIND' }
+      },
+      low: {
+        watchPct: 0.14, watchColor: '#f43f5e',
+        q4Html: '<tspan fill="#f43f5e">BATT 14%</tspan>',
+        q1Pct: 0.85,
+        q1Html: '<tspan fill="var(--accent)">16:00</tspan> <tspan fill="var(--hour-color)">DESIGN SYNC</tspan> <tspan fill="var(--rim-subtext)">· 12M</tspan>',
+        q3Pct: 0.45,
+        q3Html: '<tspan fill="var(--hour-color)">18°C</tspan> <tspan fill="var(--accent)">BREEZY</tspan> <tspan fill="var(--rim-subtext)">· H22 L14</tspan>',
+        q2Pct: 0.88,
+        q2Html: '<tspan fill="var(--accent-warm)">SUNSET</tspan> <tspan fill="var(--hour-color)">18:42</tspan> <tspan fill="var(--rim-subtext)">· 42M</tspan>',
+        topTitle: 'POWER SAVER · ACTIVE',
+        topVal: '6H · LEFT',
+        topSub: 'LOW BATTERY MODE',
+        topPct: 0.16,
+        topColor: '#f43f5e',
+        cLeft: { pct: 0.62, sub: 'RH', val: '62%', lbl: 'HUM' },
+        cCenter: { pct: 0.15, sub: 'LOW', val: '01', lbl: 'UV' },
+        cRight: { pct: 0.58, sub: 'W', val: '23', lbl: 'WIND' }
+      },
+      charging: {
+        watchPct: 0.92, watchColor: '#22c55e',
+        q4Html: '<tspan fill="#22c55e">BATT 92%</tspan>',
+        q1Pct: 0.25,
+        q1Html: '<tspan fill="var(--accent)">09:00</tspan> <tspan fill="var(--hour-color)">STANDUP</tspan> <tspan fill="var(--rim-subtext)">· TMRW</tspan>',
+        q3Pct: 0.55,
+        q3Html: '<tspan fill="var(--hour-color)">19°C</tspan> <tspan fill="var(--accent)">MIST</tspan> <tspan fill="var(--rim-subtext)">· H23 L15</tspan>',
+        q2Pct: 0.30,
+        q2Html: '<tspan fill="var(--accent-warm)">SUNRISE</tspan> <tspan fill="var(--hour-color)">06:58</tspan> <tspan fill="var(--rim-subtext)">· 9H 12M</tspan>',
+        topTitle: 'WIRELESS CHARGE · 15W',
+        topVal: '8M · FULL',
+        topSub: 'THERMAL 31°C · OPTIMAL',
+        topPct: 0.92,
+        topColor: '#22c55e',
+        cLeft: { pct: 0.74, sub: 'RH', val: '74%', lbl: 'HUM' },
+        cCenter: { pct: 0.10, sub: 'LOW', val: '01', lbl: 'UV' },
+        cRight: { pct: 0.22, sub: 'NE', val: '08', lbl: 'WIND' }
+      },
+      night: {
+        watchPct: 0.68, watchColor: null,
+        q4Html: '<tspan fill="var(--accent)">BATT</tspan> <tspan fill="var(--hour-color)">68%</tspan>',
+        q1Pct: 0.15,
+        q1Html: '<tspan fill="var(--accent)">08:30</tspan> <tspan fill="var(--hour-color)">DEEP WORK</tspan> <tspan fill="var(--rim-subtext)">· AM</tspan>',
+        q3Pct: 0.28,
+        q3Html: '<tspan fill="var(--hour-color)">14°C</tspan> <tspan fill="var(--accent)">CLEAR</tspan> <tspan fill="var(--rim-subtext)">· L12°</tspan>',
+        q2Pct: 0.18,
+        q2Html: '<tspan fill="var(--accent-warm)">DAWN</tspan> <tspan fill="var(--hour-color)">06:41</tspan> <tspan fill="var(--rim-subtext)">· 7H 15M</tspan>',
+        topTitle: 'SLEEP SCHEDULE · DND',
+        topVal: '07:00',
+        topSub: 'NEXT ALARM · 7H 15M',
+        topPct: 0.38,
+        topColor: null,
+        cLeft: { pct: 0.56, sub: 'RH', val: '56%', lbl: 'HUM' },
+        cCenter: { pct: 0.04, sub: 'MIN', val: '00', lbl: 'UV' },
+        cRight: { pct: 0.16, sub: 'N', val: '06', lbl: 'WIND' }
+      }
+    };
+
+    function updateCircleGauge(suffix, data) {
+      const endDeg = 225 + 270 * Math.max(0.04, data.pct);
+      document.getElementById('cFill' + suffix).setAttribute('d', describeArcAt(0, 0, R_SUBDIAL, 225, endDeg, 1));
+      const pt = polarAt(0, 0, R_SUBDIAL, endDeg);
+      document.getElementById('cDot' + suffix).setAttribute('cx', pt.x);
+      document.getElementById('cDot' + suffix).setAttribute('cy', pt.y);
+      document.getElementById('cSub' + suffix).textContent = data.sub;
+      document.getElementById('cVal' + suffix).textContent = data.val;
+      document.getElementById('cLbl' + suffix).textContent = data.lbl;
+    }
+
+    function applyScenario(key) {
+      const s = scenarios[key];
+      const span = 76;
+
+      // Q4 Watch (277 -> 353, cw)
+      const watchEnd = 277 + span * s.watchPct;
+      document.getElementById('trackFillWatch').setAttribute('d', describeArc(R_TRACK, 277, watchEnd, 1));
+      document.getElementById('trackFillWatch').setAttribute('stroke', s.watchColor || 'var(--accent)');
+      const dw = polar(R_TRACK, watchEnd);
+      document.getElementById('trackDotWatch').setAttribute('cx', dw.x);
+      document.getElementById('trackDotWatch').setAttribute('cy', dw.y);
+      document.getElementById('textQ4').innerHTML = s.q4Html;
+
+      // Q1 (7 -> 83, cw)
+      const q1End = 7 + span * s.q1Pct;
+      document.getElementById('trackFillQ1').setAttribute('d', describeArc(R_TRACK, 7, q1End, 1));
+      const d1 = polar(R_TRACK, q1End);
+      document.getElementById('trackDotQ1').setAttribute('cx', d1.x);
+      document.getElementById('trackDotQ1').setAttribute('cy', d1.y);
+      document.getElementById('textQ1').innerHTML = s.q1Html;
+
+      // Q3 (263 -> 187, ccw)
+      const q3End = 263 - span * s.q3Pct;
+      document.getElementById('trackFillQ3').setAttribute('d', describeArc(R_TRACK, 263, q3End, 0));
+      const d3 = polar(R_TRACK, q3End);
+      document.getElementById('trackDotQ3').setAttribute('cx', d3.x);
+      document.getElementById('trackDotQ3').setAttribute('cy', d3.y);
+      document.getElementById('textQ3').innerHTML = s.q3Html;
+
+      // Q2 (173 -> 97, ccw)
+      const q2End = 173 - span * s.q2Pct;
+      document.getElementById('trackFillQ2').setAttribute('d', describeArc(R_TRACK, 173, q2End, 0));
+      const d2 = polar(R_TRACK, q2End);
+      document.getElementById('trackDotQ2').setAttribute('cx', d2.x);
+      document.getElementById('trackDotQ2').setAttribute('cy', d2.y);
+      document.getElementById('textQ2').innerHTML = s.q2Html;
+
+      // Top Radial Complication Arch
+      document.getElementById('topRadialTitle').textContent = s.topTitle;
+      document.getElementById('topRadialVal').textContent = s.topVal;
+      document.getElementById('topRadialSub').textContent = s.topSub;
+      const topEnd = TOP_G_START + TOP_G_SPAN * s.topPct;
+      document.getElementById('topRadialFill').setAttribute('d', describeArc(R_TOP_GAUGE, TOP_G_START, topEnd, 1));
+      document.getElementById('topRadialFill').setAttribute('stroke', s.topColor || 'var(--accent)');
+      const dt = polar(R_TOP_GAUGE, topEnd);
+      document.getElementById('topRadialDot').setAttribute('cx', dt.x);
+      document.getElementById('topRadialDot').setAttribute('cy', dt.y);
+
+      updateCircleGauge('Left', s.cLeft);
+      updateCircleGauge('Center', s.cCenter);
+      updateCircleGauge('Right', s.cRight);
+    }
+
+    applyScenario('standard');
+
+    // 5. Clock Logic (24H / 12H + Live or Fixed Preview Time)
+    let is24Hour = true;
+    let fixedTime = null; // e.g., "10:42"
+
+    function updateClock() {
+      const now = new Date();
+      let rawHour = now.getHours();
+      let rawMin = now.getMinutes();
+      const rawSec = now.getSeconds();
+
+      if (fixedTime) {
+        const [fh, fm] = fixedTime.split(':').map(Number);
+        rawHour = fh;
+        rawMin = fm;
+      }
+
+      let displayHour = rawHour;
+      if (!is24Hour) {
+        displayHour = rawHour % 12 || 12;
+      }
+
+      document.getElementById('stackedHours').textContent = String(displayHour).padStart(2, '0');
+      document.getElementById('stackedMinutes').textContent = String(rawMin).padStart(2, '0');
+      document.getElementById('timeSeconds').textContent = ':' + String(rawSec).padStart(2, '0');
+
+      const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+      const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+      const dayNum = String(now.getDate()).padStart(2, '0');
+      document.getElementById('dateText').textContent = `${days[now.getDay()]} · ${dayNum} ${months[now.getMonth()]}`;
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // 6. Theme Selector
+    const themes = {
+      cyan: {
+        accent: '#38e1d2',
+        secondary: '#7aa7ff',
+        warm: '#e2b874',
+        glow: 'rgba(56, 225, 210, 0.28)',
+        soft: 'rgba(56, 225, 210, 0.12)',
+        aura: 'rgba(56, 225, 210, 0.07)'
+      },
+      blue: {
+        accent: '#4f9cff',
+        secondary: '#7dd3fc',
+        warm: '#fbbf24',
+        glow: 'rgba(79, 156, 255, 0.30)',
+        soft: 'rgba(79, 156, 255, 0.13)',
+        aura: 'rgba(79, 156, 255, 0.08)'
+      },
+      titanium: {
+        accent: '#e2c391',
+        secondary: '#9aa8bd',
+        warm: '#d49a6a',
+        glow: 'rgba(226, 195, 145, 0.28)',
+        soft: 'rgba(226, 195, 145, 0.12)',
+        aura: 'rgba(226, 195, 145, 0.065)'
+      },
+      amber: {
+        accent: '#ff9f1c',
+        secondary: '#ffd166',
+        warm: '#ff6b4a',
+        glow: 'rgba(255, 159, 28, 0.28)',
+        soft: 'rgba(255, 159, 28, 0.12)',
+        aura: 'rgba(255, 159, 28, 0.065)'
+      },
+      mono: {
+        accent: '#e5e7eb',
+        secondary: '#94a3b8',
+        warm: '#cbd5e1',
+        glow: 'rgba(229, 231, 235, 0.25)',
+        soft: 'rgba(229, 231, 235, 0.10)',
+        aura: 'rgba(229, 231, 235, 0.05)'
+      },
+      emerald: {
+        accent: '#10b981',
+        secondary: '#5eead4',
+        warm: '#a3e635',
+        glow: 'rgba(16, 185, 129, 0.28)',
+        soft: 'rgba(16, 185, 129, 0.12)',
+        aura: 'rgba(16, 185, 129, 0.065)'
+      }
+    };
+
+    let currentThemeKey = 'cyan';
+
+    function applyTheme(themeKey) {
+      const t = themes[themeKey];
+      const root = document.documentElement.style;
+      root.setProperty('--accent', t.accent);
+      root.setProperty('--accent-secondary', t.secondary);
+      root.setProperty('--accent-warm', t.warm);
+      root.setProperty('--accent-glow', t.glow);
+      root.setProperty('--accent-soft', t.soft);
+      if (!document.body.classList.contains('aod-mode')) {
+        root.setProperty('--accent-aura', t.aura);
+      }
+    }
+
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentThemeKey = btn.dataset.theme;
+        applyTheme(currentThemeKey);
+      });
+    });
+
+    // 7. Display Mode (Active vs AOD Stealth)
+    const btnActive = document.getElementById('btnActive');
+    const btnAod = document.getElementById('btnAod');
+    const oprBadge = document.getElementById('oprBadge');
+
+    btnActive.addEventListener('click', () => {
+      btnActive.classList.add('active');
+      btnAod.classList.remove('active');
+      document.body.classList.remove('aod-mode');
+      applyTheme(currentThemeKey);
+      oprBadge.textContent = 'ACTIVE · ~8.2% OPR';
+    });
+
+    btnAod.addEventListener('click', () => {
+      btnAod.classList.add('active');
+      btnActive.classList.remove('active');
+      document.body.classList.add('aod-mode');
+      document.documentElement.style.setProperty('--accent-aura', 'rgba(0,0,0,0)');
+      oprBadge.textContent = 'AOD STEALTH · <2.4% OPR';
+    });
+
+    // 8. 24H / 12H Toggle
+    const btn24h = document.getElementById('btn24h');
+    const btn12h = document.getElementById('btn12h');
+    btn24h.addEventListener('click', () => {
+      is24Hour = true;
+      btn24h.classList.add('active');
+      btn12h.classList.remove('active');
+      updateClock();
+    });
+    btn12h.addEventListener('click', () => {
+      is24Hour = false;
+      btn12h.classList.add('active');
+      btn24h.classList.remove('active');
+      updateClock();
+    });
+
+    // 9. Time Preview Presets
+    document.querySelectorAll('[data-time]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-time]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        fixedTime = btn.dataset.time === 'live' ? null : btn.dataset.time;
+        updateClock();
+      });
+    });
+
+    // 10. Scenario Presets
+    document.querySelectorAll('[data-scenario]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-scenario]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyScenario(btn.dataset.scenario);
+      });
+    });
+
+    // 11. Hardware Sapphire Glass Toggle
+    const glassSheen = document.getElementById('glassSheen');
+    const btnGlassOn = document.getElementById('btnGlassOn');
+    const btnGlassOff = document.getElementById('btnGlassOff');
+    btnGlassOn.addEventListener('click', () => {
+      btnGlassOn.classList.add('active');
+      btnGlassOff.classList.remove('active');
+      glassSheen.classList.remove('hidden');
+    });
+    btnGlassOff.addEventListener('click', () => {
+      btnGlassOff.classList.add('active');
+      btnGlassOn.classList.remove('active');
+      glassSheen.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>
