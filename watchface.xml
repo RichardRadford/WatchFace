@@ -5,14 +5,14 @@
   Format: Watch Face Format (WFF) - Native XML
   Target Canvas: 450x450 AMOLED
   Architecture (8 Complication Slots - the WFF maximum: 4 Rim + 4 Interior):
-    - Outer Rim Curved Labels:              R = 209 (Diameter 418)
-    - Outer Rim Progress Tracks:            R = 192 (Diameter 384)
+    - Outer Rim Curved Labels:              R = 211 (Diameter 422)
+    - Outer Rim Progress Tracks:            R = 195 (Diameter 390)
       * Q4: Watch Battery (slot 100, 277-353)
-    - Inner Stealth Frame Ring:             R = 178 (Diameter 356)
-    - Top Radial Fan (Slot 104):            Annular sector R = 60..170, 304-56 deg (gauge R = 132)
-    - Middle 3 Circular Gauges (105-107):   cy = 225 (vertically centered), r = 54 (cx = 109, 225, 341) [108x108]
-    - Bottom Single-Line Time + Seconds:    (225, 319) [60pt HH:MM + 36pt :SS Active]
-    - Day / Date Below Time:                (225, 362)
+    - Inner Stealth Frame Ring:             R = 186 (Diameter 372)
+    - Top Radial Fan (Slot 104):            Annular sector R = 70..184, 304-56 deg (gauge R = 146)
+    - Middle 3 Circular Gauges (105-107):   cy = 225 (vertically centered), r = 58 (cx = 105, 225, 345) [116x116]
+    - Bottom Single-Line Time + Seconds:    (225, 324) [68pt HH:MM + 40pt :SS Active]
+    - Day / Date Below Time:                (225, 375)
 -->
 <WatchFace width="450" height="450"
     clipShape="CIRCLE"
@@ -53,10 +53,10 @@
             </Line>
         </PartDraw>
 
-        <!-- Subtle Inner Stealth Frame Ring (Active Only, R=178) -->
-        <PartDraw x="47" y="47" width="356" height="356">
+        <!-- Subtle Inner Stealth Frame Ring (Active Only, R=186) -->
+        <PartDraw x="39" y="39" width="372" height="372">
             <Variant mode="AMBIENT" target="alpha" value="0"/>
-            <Ellipse x="0" y="0" width="356" height="356">
+            <Ellipse x="0" y="0" width="372" height="372">
                 <Stroke color="#10151E" thickness="1"/>
             </Ellipse>
         </PartDraw>
@@ -65,19 +65,19 @@
         <!-- Rim tracks (always visible, even when a slot has no data source) -->
         <PartDraw x="0" y="0" width="450" height="450">
             <Variant mode="AMBIENT" target="alpha" value="0"/>
-            <Arc centerX="225" centerY="225" width="384" height="384"
+            <Arc centerX="225" centerY="225" width="390" height="390"
                  startAngle="277" endAngle="353" direction="CLOCKWISE">
                 <Stroke color="#111620" thickness="2.6" cap="ROUND"/>
             </Arc>
-            <Arc centerX="225" centerY="225" width="384" height="384"
+            <Arc centerX="225" centerY="225" width="390" height="390"
                  startAngle="7" endAngle="83" direction="CLOCKWISE">
                 <Stroke color="#111620" thickness="2.6" cap="ROUND"/>
             </Arc>
-            <Arc centerX="225" centerY="225" width="384" height="384"
+            <Arc centerX="225" centerY="225" width="390" height="390"
                  startAngle="173" endAngle="97" direction="COUNTER_CLOCKWISE">
                 <Stroke color="#111620" thickness="2.6" cap="ROUND"/>
             </Arc>
-            <Arc centerX="225" centerY="225" width="384" height="384"
+            <Arc centerX="225" centerY="225" width="390" height="390"
                  startAngle="263" endAngle="187" direction="COUNTER_CLOCKWISE">
                 <Stroke color="#111620" thickness="2.6" cap="ROUND"/>
             </Arc>
@@ -86,64 +86,64 @@
         <!-- Top radial fan background -->
         <PartDraw x="0" y="0" width="450" height="450">
             <Variant mode="AMBIENT" target="alpha" value="0"/>
-            <Arc centerX="225" centerY="225" width="230" height="230"
+            <Arc centerX="225" centerY="225" width="254" height="254"
                  startAngle="304" endAngle="416" direction="CLOCKWISE">
-                <Stroke color="#090D14" thickness="110" cap="BUTT"/>
+                <Stroke color="#090D14" thickness="114" cap="BUTT"/>
             </Arc>
-            <Arc centerX="225" centerY="225" width="340" height="340"
-                 startAngle="304" endAngle="416" direction="CLOCKWISE">
-                <Stroke color="#18202C" thickness="1.2" cap="BUTT"/>
-            </Arc>
-            <Arc centerX="225" centerY="225" width="120" height="120"
+            <Arc centerX="225" centerY="225" width="368" height="368"
                  startAngle="304" endAngle="416" direction="CLOCKWISE">
                 <Stroke color="#18202C" thickness="1.2" cap="BUTT"/>
             </Arc>
-            <Line startX="175.26" startY="191.45" endX="84.07" endY="129.94">
+            <Arc centerX="225" centerY="225" width="140" height="140"
+                 startAngle="304" endAngle="416" direction="CLOCKWISE">
+                <Stroke color="#18202C" thickness="1.2" cap="BUTT"/>
+            </Arc>
+            <Line startX="166.97" startY="185.86" endX="72.46" endY="122.11">
                 <Stroke color="#18202C" thickness="1.2" cap="ROUND"/>
             </Line>
-            <Line startX="274.74" startY="191.45" endX="365.93" endY="129.94">
+            <Line startX="283.03" startY="185.86" endX="377.54" endY="122.11">
                 <Stroke color="#18202C" thickness="1.2" cap="ROUND"/>
             </Line>
-            <Arc centerX="225" centerY="225" width="264" height="264"
+            <Arc centerX="225" centerY="225" width="292" height="292"
                  startAngle="310" endAngle="410" direction="CLOCKWISE">
                 <Stroke color="#111620" thickness="5.5" cap="ROUND"/>
             </Arc>
         </PartDraw>
 
         <!-- Circle background (slot 105) -->
-        <PartDraw x="55" y="171" width="108" height="108">
+        <PartDraw x="47" y="167" width="116" height="116">
             <Variant mode="AMBIENT" target="alpha" value="0"/>
-            <Ellipse x="0" y="0" width="108" height="108">
+            <Ellipse x="0" y="0" width="116" height="116">
                 <Fill color="#090D14"/>
                 <Stroke color="#18202C" thickness="1"/>
             </Ellipse>
-            <Arc centerX="54" centerY="54" width="94" height="94"
+            <Arc centerX="58" centerY="58" width="102" height="102"
                  startAngle="225" endAngle="495" direction="CLOCKWISE">
                 <Stroke color="#111620" thickness="3.8" cap="ROUND"/>
             </Arc>
         </PartDraw>
 
         <!-- Circle background (slot 106) -->
-        <PartDraw x="171" y="171" width="108" height="108">
+        <PartDraw x="167" y="167" width="116" height="116">
             <Variant mode="AMBIENT" target="alpha" value="0"/>
-            <Ellipse x="0" y="0" width="108" height="108">
+            <Ellipse x="0" y="0" width="116" height="116">
                 <Fill color="#090D14"/>
                 <Stroke color="#18202C" thickness="1"/>
             </Ellipse>
-            <Arc centerX="54" centerY="54" width="94" height="94"
+            <Arc centerX="58" centerY="58" width="102" height="102"
                  startAngle="225" endAngle="495" direction="CLOCKWISE">
                 <Stroke color="#111620" thickness="3.8" cap="ROUND"/>
             </Arc>
         </PartDraw>
 
         <!-- Circle background (slot 107) -->
-        <PartDraw x="287" y="171" width="108" height="108">
+        <PartDraw x="287" y="167" width="116" height="116">
             <Variant mode="AMBIENT" target="alpha" value="0"/>
-            <Ellipse x="0" y="0" width="108" height="108">
+            <Ellipse x="0" y="0" width="116" height="116">
                 <Fill color="#090D14"/>
                 <Stroke color="#18202C" thickness="1"/>
             </Ellipse>
-            <Arc centerX="54" centerY="54" width="94" height="94"
+            <Arc centerX="58" centerY="58" width="102" height="102"
                  startAngle="225" endAngle="495" direction="CLOCKWISE">
                 <Stroke color="#111620" thickness="3.8" cap="ROUND"/>
             </Arc>
@@ -162,22 +162,22 @@
                 defaultSystemProviderType="RANGED_VALUE"/>
             <BoundingArc
                 centerX="225" centerY="225"
-                width="436" height="436"
-                thickness="36"
+                width="446" height="446"
+                thickness="46"
                 isRoundEdge="TRUE"
                 startAngle="277" endAngle="353"/>
 
             <Complication type="RANGED_VALUE">
                 <PartDraw x="0" y="0" width="450" height="450">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
-                    <Arc centerX="225" centerY="225" width="384" height="384"
+                    <Arc centerX="225" centerY="225" width="390" height="390"
                          startAngle="277" endAngle="353" direction="CLOCKWISE">
                         <Stroke color="#111620" thickness="2.6" cap="ROUND"/>
                     </Arc>
                 </PartDraw>
                 <PartDraw x="0" y="0" width="450" height="450">
                     <Variant mode="AMBIENT" target="alpha" value="115"/>
-                    <Arc centerX="225" centerY="225" width="384" height="384"
+                    <Arc centerX="225" centerY="225" width="390" height="390"
                          startAngle="277"
                          endAngle="277"
                          direction="CLOCKWISE">
@@ -187,9 +187,9 @@
                 </PartDraw>
                 <PartText x="0" y="0" width="450" height="450">
                     <Variant mode="AMBIENT" target="alpha" value="110"/>
-                    <TextCircular centerX="225" centerY="225" width="418" height="418"
+                    <TextCircular centerX="225" centerY="225" width="422" height="422"
                                   startAngle="277" endAngle="353" direction="CLOCKWISE" align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="10.5" weight="BOLD" color="#94A3B8"><Template>BATT %s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+                        <Font family="SYNC_TO_DEVICE" size="14" weight="BOLD" color="#94A3B8"><Template>BATT %s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                     </TextCircular>
                 </PartText>
             </Complication>
@@ -197,25 +197,25 @@
             <Complication type="SHORT_TEXT">
                 <PartText x="0" y="0" width="450" height="450">
                     <Variant mode="AMBIENT" target="alpha" value="110"/>
-                    <TextCircular centerX="225" centerY="225" width="418" height="418"
+                    <TextCircular centerX="225" centerY="225" width="422" height="422"
                                   startAngle="277" endAngle="353" direction="CLOCKWISE" align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="10.5" weight="BOLD" color="#94A3B8"><Template>BATT %s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+                        <Font family="SYNC_TO_DEVICE" size="14" weight="BOLD" color="#94A3B8"><Template>BATT %s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                     </TextCircular>
                 </PartText>
             </Complication>
             <Complication type="EMPTY">
                 <PartDraw x="0" y="0" width="450" height="450">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
-                    <Arc centerX="225" centerY="225" width="384" height="384"
+                    <Arc centerX="225" centerY="225" width="390" height="390"
                          startAngle="277" endAngle="353" direction="CLOCKWISE">
                         <Stroke color="#111620" thickness="2.6" cap="ROUND"/>
                     </Arc>
                 </PartDraw>
                 <PartText x="0" y="0" width="450" height="450">
                     <Variant mode="AMBIENT" target="alpha" value="80"/>
-                    <TextCircular centerX="225" centerY="225" width="418" height="418"
+                    <TextCircular centerX="225" centerY="225" width="422" height="422"
                                   startAngle="277" endAngle="353" direction="CLOCKWISE" align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="10.5" weight="BOLD" color="#56647A">BATT --</Font>
+                        <Font family="SYNC_TO_DEVICE" size="14" weight="BOLD" color="#56647A">BATT --</Font>
                     </TextCircular>
                 </PartText>
             </Complication>
@@ -233,44 +233,44 @@
                 defaultSystemProviderType="SHORT_TEXT"/>
             <BoundingArc
                 centerX="225" centerY="225"
-                width="436" height="436"
-                thickness="36"
+                width="446" height="446"
+                thickness="46"
                 isRoundEdge="TRUE"
                 startAngle="7" endAngle="83"/>
 
             <Complication type="SHORT_TEXT">
                 <PartDraw x="0" y="0" width="450" height="450">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
-                    <Arc centerX="225" centerY="225" width="384" height="384"
+                    <Arc centerX="225" centerY="225" width="390" height="390"
                          startAngle="7" endAngle="83" direction="CLOCKWISE">
                         <Stroke color="#111620" thickness="2.6" cap="ROUND"/>
                     </Arc>
-                    <Arc centerX="225" centerY="225" width="384" height="384"
+                    <Arc centerX="225" centerY="225" width="390" height="390"
                          startAngle="7" endAngle="54" direction="CLOCKWISE">
                         <Stroke color="[CONFIGURATION.theme_accent.1]" thickness="2.8" cap="ROUND"/>
                     </Arc>
                 </PartDraw>
                 <PartText x="0" y="0" width="450" height="450">
                     <Variant mode="AMBIENT" target="alpha" value="110"/>
-                    <TextCircular centerX="225" centerY="225" width="418" height="418"
+                    <TextCircular centerX="225" centerY="225" width="422" height="422"
                                   startAngle="7" endAngle="83" direction="CLOCKWISE" align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="10.5" weight="BOLD" color="#94A3B8"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+                        <Font family="SYNC_TO_DEVICE" size="14" weight="BOLD" color="#94A3B8"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                     </TextCircular>
                 </PartText>
             </Complication>
             <Complication type="EMPTY">
                 <PartDraw x="0" y="0" width="450" height="450">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
-                    <Arc centerX="225" centerY="225" width="384" height="384"
+                    <Arc centerX="225" centerY="225" width="390" height="390"
                          startAngle="7" endAngle="83" direction="CLOCKWISE">
                         <Stroke color="#111620" thickness="2.6" cap="ROUND"/>
                     </Arc>
                 </PartDraw>
                 <PartText x="0" y="0" width="450" height="450">
                     <Variant mode="AMBIENT" target="alpha" value="80"/>
-                    <TextCircular centerX="225" centerY="225" width="418" height="418"
+                    <TextCircular centerX="225" centerY="225" width="422" height="422"
                                   startAngle="7" endAngle="83" direction="CLOCKWISE" align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="10.5" weight="BOLD" color="#56647A">--</Font>
+                        <Font family="SYNC_TO_DEVICE" size="14" weight="BOLD" color="#56647A">--</Font>
                     </TextCircular>
                 </PartText>
             </Complication>
@@ -287,44 +287,44 @@
                 defaultSystemProviderType="SHORT_TEXT"/>
             <BoundingArc
                 centerX="225" centerY="225"
-                width="436" height="436"
-                thickness="36"
+                width="446" height="446"
+                thickness="46"
                 isRoundEdge="TRUE"
                 startAngle="97" endAngle="173"/>
 
             <Complication type="SHORT_TEXT">
                 <PartDraw x="0" y="0" width="450" height="450">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
-                    <Arc centerX="225" centerY="225" width="384" height="384"
+                    <Arc centerX="225" centerY="225" width="390" height="390"
                          startAngle="173" endAngle="97" direction="COUNTER_CLOCKWISE">
                         <Stroke color="#111620" thickness="2.6" cap="ROUND"/>
                     </Arc>
-                    <Arc centerX="225" centerY="225" width="384" height="384"
+                    <Arc centerX="225" centerY="225" width="390" height="390"
                          startAngle="173" endAngle="118" direction="COUNTER_CLOCKWISE">
                         <Stroke color="[CONFIGURATION.theme_accent.2]" thickness="2.8" cap="ROUND"/>
                     </Arc>
                 </PartDraw>
                 <PartText x="0" y="0" width="450" height="450">
                     <Variant mode="AMBIENT" target="alpha" value="110"/>
-                    <TextCircular centerX="225" centerY="225" width="418" height="418"
+                    <TextCircular centerX="225" centerY="225" width="422" height="422"
                                   startAngle="173" endAngle="97" direction="COUNTER_CLOCKWISE" align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="10.5" weight="BOLD" color="#94A3B8"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+                        <Font family="SYNC_TO_DEVICE" size="14" weight="BOLD" color="#94A3B8"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                     </TextCircular>
                 </PartText>
             </Complication>
             <Complication type="EMPTY">
                 <PartDraw x="0" y="0" width="450" height="450">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
-                    <Arc centerX="225" centerY="225" width="384" height="384"
+                    <Arc centerX="225" centerY="225" width="390" height="390"
                          startAngle="173" endAngle="97" direction="COUNTER_CLOCKWISE">
                         <Stroke color="#111620" thickness="2.6" cap="ROUND"/>
                     </Arc>
                 </PartDraw>
                 <PartText x="0" y="0" width="450" height="450">
                     <Variant mode="AMBIENT" target="alpha" value="80"/>
-                    <TextCircular centerX="225" centerY="225" width="418" height="418"
+                    <TextCircular centerX="225" centerY="225" width="422" height="422"
                                   startAngle="173" endAngle="97" direction="COUNTER_CLOCKWISE" align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="10.5" weight="BOLD" color="#56647A">--</Font>
+                        <Font family="SYNC_TO_DEVICE" size="14" weight="BOLD" color="#56647A">--</Font>
                     </TextCircular>
                 </PartText>
             </Complication>
@@ -341,22 +341,22 @@
                 defaultSystemProviderType="RANGED_VALUE"/>
             <BoundingArc
                 centerX="225" centerY="225"
-                width="436" height="436"
-                thickness="36"
+                width="446" height="446"
+                thickness="46"
                 isRoundEdge="TRUE"
                 startAngle="187" endAngle="263"/>
 
             <Complication type="RANGED_VALUE">
                 <PartDraw x="0" y="0" width="450" height="450">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
-                    <Arc centerX="225" centerY="225" width="384" height="384"
+                    <Arc centerX="225" centerY="225" width="390" height="390"
                          startAngle="263" endAngle="187" direction="COUNTER_CLOCKWISE">
                         <Stroke color="#111620" thickness="2.6" cap="ROUND"/>
                     </Arc>
                 </PartDraw>
                 <PartDraw x="0" y="0" width="450" height="450">
                     <Variant mode="AMBIENT" target="alpha" value="115"/>
-                    <Arc centerX="225" centerY="225" width="384" height="384"
+                    <Arc centerX="225" centerY="225" width="390" height="390"
                          startAngle="263"
                          endAngle="263"
                          direction="COUNTER_CLOCKWISE">
@@ -366,9 +366,9 @@
                 </PartDraw>
                 <PartText x="0" y="0" width="450" height="450">
                     <Variant mode="AMBIENT" target="alpha" value="110"/>
-                    <TextCircular centerX="225" centerY="225" width="418" height="418"
+                    <TextCircular centerX="225" centerY="225" width="422" height="422"
                                   startAngle="263" endAngle="187" direction="COUNTER_CLOCKWISE" align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="10.5" weight="BOLD" color="#94A3B8"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+                        <Font family="SYNC_TO_DEVICE" size="14" weight="BOLD" color="#94A3B8"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                     </TextCircular>
                 </PartText>
             </Complication>
@@ -376,25 +376,25 @@
             <Complication type="SHORT_TEXT">
                 <PartText x="0" y="0" width="450" height="450">
                     <Variant mode="AMBIENT" target="alpha" value="110"/>
-                    <TextCircular centerX="225" centerY="225" width="418" height="418"
+                    <TextCircular centerX="225" centerY="225" width="422" height="422"
                                   startAngle="263" endAngle="187" direction="COUNTER_CLOCKWISE" align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="10.5" weight="BOLD" color="#94A3B8"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+                        <Font family="SYNC_TO_DEVICE" size="14" weight="BOLD" color="#94A3B8"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                     </TextCircular>
                 </PartText>
             </Complication>
             <Complication type="EMPTY">
                 <PartDraw x="0" y="0" width="450" height="450">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
-                    <Arc centerX="225" centerY="225" width="384" height="384"
+                    <Arc centerX="225" centerY="225" width="390" height="390"
                          startAngle="263" endAngle="187" direction="COUNTER_CLOCKWISE">
                         <Stroke color="#111620" thickness="2.6" cap="ROUND"/>
                     </Arc>
                 </PartDraw>
                 <PartText x="0" y="0" width="450" height="450">
                     <Variant mode="AMBIENT" target="alpha" value="80"/>
-                    <TextCircular centerX="225" centerY="225" width="418" height="418"
+                    <TextCircular centerX="225" centerY="225" width="422" height="422"
                                   startAngle="263" endAngle="187" direction="COUNTER_CLOCKWISE" align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="10.5" weight="BOLD" color="#56647A">--</Font>
+                        <Font family="SYNC_TO_DEVICE" size="14" weight="BOLD" color="#56647A">--</Font>
                     </TextCircular>
                 </PartText>
             </Complication>
@@ -403,9 +403,9 @@
         <!-- ================= INTERIOR TOP RADIAL FAN & 3 MIDDLE CIRCULAR SLOTS ================= -->
 
         <!-- 5. TOP RADIAL FAN (Fills the upper region above the centered circles)
-             Annular sector centred on (225,225): R = 60..170, 304 -> 56 deg.
-             Outer edge hugs the R=178 frame ring; inner edge clears the centre circle;
-             straight edges clear the left/right circles. Gauge arc at R=132 (310 -> 410).
+             Annular sector centred on (225,225): R = 70..184, 304 -> 56 deg.
+             Outer edge hugs the R=186 frame ring; inner edge clears the centre circle;
+             straight edges clear the left/right circles. Gauge arc at R=146 (310 -> 410).
              NOTE: BoundingArc width/height = OUTER diameter, thickness grows inward;
              the renderer clips complication content to this shape. -->
         <ComplicationSlot
@@ -418,8 +418,8 @@
                 defaultSystemProviderType="SHORT_TEXT"/>
             <BoundingArc
                 centerX="225" centerY="225"
-                width="340" height="340"
-                thickness="110"
+                width="368" height="368"
+                thickness="114"
                 isRoundEdge="FALSE"
                 startAngle="304" endAngle="416"/>
 
@@ -427,25 +427,25 @@
                 <!-- Sector background + gauge track (hidden in AOD) -->
                 <PartDraw x="0" y="0" width="450" height="450">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
-                    <Arc centerX="225" centerY="225" width="230" height="230"
+                    <Arc centerX="225" centerY="225" width="254" height="254"
                          startAngle="304" endAngle="416" direction="CLOCKWISE">
-                        <Stroke color="#090D14" thickness="110" cap="BUTT"/>
+                        <Stroke color="#090D14" thickness="114" cap="BUTT"/>
                     </Arc>
-                    <Arc centerX="225" centerY="225" width="340" height="340"
-                         startAngle="304" endAngle="416" direction="CLOCKWISE">
-                        <Stroke color="#18202C" thickness="1.2" cap="BUTT"/>
-                    </Arc>
-                    <Arc centerX="225" centerY="225" width="120" height="120"
+                    <Arc centerX="225" centerY="225" width="368" height="368"
                          startAngle="304" endAngle="416" direction="CLOCKWISE">
                         <Stroke color="#18202C" thickness="1.2" cap="BUTT"/>
                     </Arc>
-                    <Line startX="175.26" startY="191.45" endX="84.07" endY="129.94">
+                    <Arc centerX="225" centerY="225" width="140" height="140"
+                         startAngle="304" endAngle="416" direction="CLOCKWISE">
+                        <Stroke color="#18202C" thickness="1.2" cap="BUTT"/>
+                    </Arc>
+                    <Line startX="166.97" startY="185.86" endX="72.46" endY="122.11">
                         <Stroke color="#18202C" thickness="1.2" cap="ROUND"/>
                     </Line>
-                    <Line startX="274.74" startY="191.45" endX="365.93" endY="129.94">
+                    <Line startX="283.03" startY="185.86" endX="377.54" endY="122.11">
                         <Stroke color="#18202C" thickness="1.2" cap="ROUND"/>
                     </Line>
-                    <Arc centerX="225" centerY="225" width="264" height="264"
+                    <Arc centerX="225" centerY="225" width="292" height="292"
                          startAngle="310" endAngle="410" direction="CLOCKWISE">
                         <Stroke color="#111620" thickness="5.5" cap="ROUND"/>
                     </Arc>
@@ -453,7 +453,7 @@
                 <!-- Gauge fill -->
                 <PartDraw x="0" y="0" width="450" height="450">
                     <Variant mode="AMBIENT" target="alpha" value="115"/>
-                    <Arc centerX="225" centerY="225" width="264" height="264"
+                    <Arc centerX="225" centerY="225" width="292" height="292"
                          startAngle="310"
                          endAngle="310"
                          direction="CLOCKWISE">
@@ -461,19 +461,19 @@
                         <Transform target="endAngle" value="310 + 100 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / max(1, [COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.02, 1)"/>
                     </Arc>
                 </PartDraw>
-                <!-- Curved title along outer edge (R=155) -->
+                <!-- Curved title along outer edge (R=170) -->
                 <PartText x="0" y="0" width="450" height="450">
                     <Variant mode="AMBIENT" target="alpha" value="100"/>
-                    <TextCircular centerX="225" centerY="225" width="310" height="310"
+                    <TextCircular centerX="225" centerY="225" width="340" height="340"
                                   startAngle="310" endAngle="410" direction="CLOCKWISE" align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="9" weight="BOLD" color="#94A3B8"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
+                        <Font family="SYNC_TO_DEVICE" size="13" weight="BOLD" color="#94A3B8"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
                     </TextCircular>
                 </PartText>
                 <!-- Value -->
-                <PartText x="110" y="108" width="230" height="32">
+                <PartText x="100" y="94" width="250" height="40">
                     <Variant mode="AMBIENT" target="alpha" value="130"/>
                     <Text align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="24" weight="BOLD" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+                        <Font family="SYNC_TO_DEVICE" size="30" weight="BOLD" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                     </Text>
                 </PartText>
             </Complication>
@@ -481,40 +481,40 @@
             <Complication type="SHORT_TEXT">
                 <PartDraw x="0" y="0" width="450" height="450">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
-                    <Arc centerX="225" centerY="225" width="230" height="230"
+                    <Arc centerX="225" centerY="225" width="254" height="254"
                          startAngle="304" endAngle="416" direction="CLOCKWISE">
-                        <Stroke color="#090D14" thickness="110" cap="BUTT"/>
+                        <Stroke color="#090D14" thickness="114" cap="BUTT"/>
                     </Arc>
-                    <Arc centerX="225" centerY="225" width="340" height="340"
-                         startAngle="304" endAngle="416" direction="CLOCKWISE">
-                        <Stroke color="#18202C" thickness="1.2" cap="BUTT"/>
-                    </Arc>
-                    <Arc centerX="225" centerY="225" width="120" height="120"
+                    <Arc centerX="225" centerY="225" width="368" height="368"
                          startAngle="304" endAngle="416" direction="CLOCKWISE">
                         <Stroke color="#18202C" thickness="1.2" cap="BUTT"/>
                     </Arc>
-                    <Line startX="175.26" startY="191.45" endX="84.07" endY="129.94">
+                    <Arc centerX="225" centerY="225" width="140" height="140"
+                         startAngle="304" endAngle="416" direction="CLOCKWISE">
+                        <Stroke color="#18202C" thickness="1.2" cap="BUTT"/>
+                    </Arc>
+                    <Line startX="166.97" startY="185.86" endX="72.46" endY="122.11">
                         <Stroke color="#18202C" thickness="1.2" cap="ROUND"/>
                     </Line>
-                    <Line startX="274.74" startY="191.45" endX="365.93" endY="129.94">
+                    <Line startX="283.03" startY="185.86" endX="377.54" endY="122.11">
                         <Stroke color="#18202C" thickness="1.2" cap="ROUND"/>
                     </Line>
-                    <Arc centerX="225" centerY="225" width="264" height="264"
+                    <Arc centerX="225" centerY="225" width="292" height="292"
                          startAngle="310" endAngle="410" direction="CLOCKWISE">
                         <Stroke color="#111620" thickness="5.5" cap="ROUND"/>
                     </Arc>
                 </PartDraw>
                 <PartText x="0" y="0" width="450" height="450">
                     <Variant mode="AMBIENT" target="alpha" value="100"/>
-                    <TextCircular centerX="225" centerY="225" width="310" height="310"
+                    <TextCircular centerX="225" centerY="225" width="340" height="340"
                                   startAngle="310" endAngle="410" direction="CLOCKWISE" align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="9" weight="BOLD" color="#94A3B8"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
+                        <Font family="SYNC_TO_DEVICE" size="13" weight="BOLD" color="#94A3B8"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
                     </TextCircular>
                 </PartText>
-                <PartText x="110" y="108" width="230" height="32">
+                <PartText x="100" y="94" width="250" height="40">
                     <Variant mode="AMBIENT" target="alpha" value="130"/>
                     <Text align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="24" weight="BOLD" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+                        <Font family="SYNC_TO_DEVICE" size="30" weight="BOLD" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                     </Text>
                 </PartText>
             </Complication>
@@ -522,100 +522,100 @@
             <Complication type="LONG_TEXT">
                 <PartDraw x="0" y="0" width="450" height="450">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
-                    <Arc centerX="225" centerY="225" width="230" height="230"
+                    <Arc centerX="225" centerY="225" width="254" height="254"
                          startAngle="304" endAngle="416" direction="CLOCKWISE">
-                        <Stroke color="#090D14" thickness="110" cap="BUTT"/>
+                        <Stroke color="#090D14" thickness="114" cap="BUTT"/>
                     </Arc>
-                    <Arc centerX="225" centerY="225" width="340" height="340"
-                         startAngle="304" endAngle="416" direction="CLOCKWISE">
-                        <Stroke color="#18202C" thickness="1.2" cap="BUTT"/>
-                    </Arc>
-                    <Arc centerX="225" centerY="225" width="120" height="120"
+                    <Arc centerX="225" centerY="225" width="368" height="368"
                          startAngle="304" endAngle="416" direction="CLOCKWISE">
                         <Stroke color="#18202C" thickness="1.2" cap="BUTT"/>
                     </Arc>
-                    <Line startX="175.26" startY="191.45" endX="84.07" endY="129.94">
+                    <Arc centerX="225" centerY="225" width="140" height="140"
+                         startAngle="304" endAngle="416" direction="CLOCKWISE">
+                        <Stroke color="#18202C" thickness="1.2" cap="BUTT"/>
+                    </Arc>
+                    <Line startX="166.97" startY="185.86" endX="72.46" endY="122.11">
                         <Stroke color="#18202C" thickness="1.2" cap="ROUND"/>
                     </Line>
-                    <Line startX="274.74" startY="191.45" endX="365.93" endY="129.94">
+                    <Line startX="283.03" startY="185.86" endX="377.54" endY="122.11">
                         <Stroke color="#18202C" thickness="1.2" cap="ROUND"/>
                     </Line>
                 </PartDraw>
                 <PartText x="0" y="0" width="450" height="450">
                     <Variant mode="AMBIENT" target="alpha" value="100"/>
-                    <TextCircular centerX="225" centerY="225" width="310" height="310"
+                    <TextCircular centerX="225" centerY="225" width="340" height="340"
                                   startAngle="310" endAngle="410" direction="CLOCKWISE" align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="9" weight="BOLD" color="#94A3B8"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
+                        <Font family="SYNC_TO_DEVICE" size="13" weight="BOLD" color="#94A3B8"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
                     </TextCircular>
                 </PartText>
-                <PartText x="105" y="106" width="240" height="36">
+                <PartText x="100" y="94" width="250" height="40">
                     <Variant mode="AMBIENT" target="alpha" value="130"/>
                     <Text align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="15" weight="BOLD" color="#E2E8F0"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+                        <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#E2E8F0"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                     </Text>
                 </PartText>
             </Complication>
             <Complication type="EMPTY">
                 <PartDraw x="0" y="0" width="450" height="450">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
-                    <Arc centerX="225" centerY="225" width="230" height="230"
+                    <Arc centerX="225" centerY="225" width="254" height="254"
                          startAngle="304" endAngle="416" direction="CLOCKWISE">
-                        <Stroke color="#090D14" thickness="110" cap="BUTT"/>
+                        <Stroke color="#090D14" thickness="114" cap="BUTT"/>
                     </Arc>
-                    <Arc centerX="225" centerY="225" width="340" height="340"
-                         startAngle="304" endAngle="416" direction="CLOCKWISE">
-                        <Stroke color="#18202C" thickness="1.2" cap="BUTT"/>
-                    </Arc>
-                    <Arc centerX="225" centerY="225" width="120" height="120"
+                    <Arc centerX="225" centerY="225" width="368" height="368"
                          startAngle="304" endAngle="416" direction="CLOCKWISE">
                         <Stroke color="#18202C" thickness="1.2" cap="BUTT"/>
                     </Arc>
-                    <Line startX="175.26" startY="191.45" endX="84.07" endY="129.94">
+                    <Arc centerX="225" centerY="225" width="140" height="140"
+                         startAngle="304" endAngle="416" direction="CLOCKWISE">
+                        <Stroke color="#18202C" thickness="1.2" cap="BUTT"/>
+                    </Arc>
+                    <Line startX="166.97" startY="185.86" endX="72.46" endY="122.11">
                         <Stroke color="#18202C" thickness="1.2" cap="ROUND"/>
                     </Line>
-                    <Line startX="274.74" startY="191.45" endX="365.93" endY="129.94">
+                    <Line startX="283.03" startY="185.86" endX="377.54" endY="122.11">
                         <Stroke color="#18202C" thickness="1.2" cap="ROUND"/>
                     </Line>
-                    <Arc centerX="225" centerY="225" width="264" height="264"
+                    <Arc centerX="225" centerY="225" width="292" height="292"
                          startAngle="310" endAngle="410" direction="CLOCKWISE">
                         <Stroke color="#111620" thickness="5.5" cap="ROUND"/>
                     </Arc>
                 </PartDraw>
-                <PartText x="110" y="108" width="230" height="32">
+                <PartText x="100" y="94" width="250" height="40">
                     <Variant mode="AMBIENT" target="alpha" value="80"/>
                     <Text align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="24" weight="BOLD" color="#56647A">--</Font>
+                        <Font family="SYNC_TO_DEVICE" size="30" weight="BOLD" color="#56647A">--</Font>
                     </Text>
                 </PartText>
             </Complication>
         </ComplicationSlot>
 
-        <!-- 6. MIDDLE LEFT CIRCULAR COMPLICATION (108x108, vertically centered cy=225) -->
+        <!-- 6. MIDDLE LEFT CIRCULAR COMPLICATION (116x116, vertically centered cy=225) -->
         <ComplicationSlot
             slotId="105"
             displayName="Middle Left Circle"
             supportedTypes="RANGED_VALUE SHORT_TEXT SMALL_IMAGE EMPTY"
-            x="55" y="171" width="108" height="108">
+            x="47" y="167" width="116" height="116">
             <DefaultProviderPolicy
                 defaultSystemProvider="CHANCE_OF_PRECIPITATION"
                 defaultSystemProviderType="RANGED_VALUE"/>
-            <BoundingOval x="0" y="0" width="108" height="108"/>
+            <BoundingOval x="0" y="0" width="116" height="116"/>
 
             <Complication type="RANGED_VALUE">
-                <PartDraw x="0" y="0" width="108" height="108">
+                <PartDraw x="0" y="0" width="116" height="116">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
-                    <Ellipse x="0" y="0" width="108" height="108">
+                    <Ellipse x="0" y="0" width="116" height="116">
                         <Fill color="#090D14"/>
                         <Stroke color="#18202C" thickness="1"/>
                     </Ellipse>
-                    <Arc centerX="54" centerY="54" width="94" height="94"
+                    <Arc centerX="58" centerY="58" width="102" height="102"
                          startAngle="225" endAngle="495" direction="CLOCKWISE">
                         <Stroke color="#111620" thickness="3.8" cap="ROUND"/>
                     </Arc>
                 </PartDraw>
-                <PartDraw x="0" y="0" width="108" height="108">
+                <PartDraw x="0" y="0" width="116" height="116">
                     <Variant mode="AMBIENT" target="alpha" value="115"/>
-                    <Arc centerX="54" centerY="54" width="94" height="94"
+                    <Arc centerX="58" centerY="58" width="102" height="102"
                          startAngle="225"
                          endAngle="225"
                          direction="CLOCKWISE">
@@ -623,86 +623,86 @@
                         <Transform target="endAngle" value="225 + 270 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / max(1, [COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.04, 1)"/>
                     </Arc>
                 </PartDraw>
-                <PartText x="10" y="36" width="88" height="34">
+                <PartText x="8" y="35" width="100" height="40">
                     <Variant mode="AMBIENT" target="alpha" value="130"/>
                     <Text align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="26" weight="BOLD" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+                        <Font family="SYNC_TO_DEVICE" size="31" weight="BOLD" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                     </Text>
                 </PartText>
-                <PartText x="17" y="75" width="74" height="18">
+                <PartText x="14" y="78" width="88" height="22">
                     <Variant mode="AMBIENT" target="alpha" value="110"/>
                     <Text align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="10" weight="BOLD" color="[CONFIGURATION.theme_accent.1]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
+                        <Font family="SYNC_TO_DEVICE" size="14" weight="BOLD" color="[CONFIGURATION.theme_accent.1]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
                     </Text>
                 </PartText>
             </Complication>
             <Complication type="SMALL_IMAGE">
                 <!-- Photo / icon cropped to the circle (e.g. favourite contact); hidden in AOD -->
-                <Group name="photo_105" x="0" y="0" width="108" height="108">
+                <Group name="photo_105" x="0" y="0" width="116" height="116">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
-                    <PartDraw x="0" y="0" width="108" height="108" renderMode="MASK">
-                        <Ellipse x="3" y="3" width="102" height="102">
+                    <PartDraw x="0" y="0" width="116" height="116" renderMode="MASK">
+                        <Ellipse x="3" y="3" width="110" height="110">
                             <Fill color="#FFFFFF"/>
                         </Ellipse>
                     </PartDraw>
-                    <PartImage x="3" y="3" width="102" height="102">
+                    <PartImage x="3" y="3" width="110" height="110">
                         <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
                     </PartImage>
                 </Group>
-                <PartDraw x="0" y="0" width="108" height="108">
+                <PartDraw x="0" y="0" width="116" height="116">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
-                    <Ellipse x="2" y="2" width="104" height="104">
+                    <Ellipse x="2" y="2" width="112" height="112">
                         <Stroke color="[CONFIGURATION.theme_accent.1]" thickness="2"/>
                     </Ellipse>
                 </PartDraw>
             </Complication>
             <Complication type="EMPTY">
-                <PartDraw x="0" y="0" width="108" height="108">
+                <PartDraw x="0" y="0" width="116" height="116">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
-                    <Ellipse x="0" y="0" width="108" height="108">
+                    <Ellipse x="0" y="0" width="116" height="116">
                         <Fill color="#090D14"/>
                         <Stroke color="#18202C" thickness="1"/>
                     </Ellipse>
-                    <Arc centerX="54" centerY="54" width="94" height="94"
+                    <Arc centerX="58" centerY="58" width="102" height="102"
                          startAngle="225" endAngle="495" direction="CLOCKWISE">
                         <Stroke color="#111620" thickness="3.8" cap="ROUND"/>
                     </Arc>
                 </PartDraw>
-                <PartText x="10" y="36" width="88" height="34">
+                <PartText x="8" y="35" width="100" height="40">
                     <Variant mode="AMBIENT" target="alpha" value="80"/>
                     <Text align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="26" weight="BOLD" color="#56647A">--</Font>
+                        <Font family="SYNC_TO_DEVICE" size="31" weight="BOLD" color="#56647A">--</Font>
                     </Text>
                 </PartText>
             </Complication>
         </ComplicationSlot>
 
-        <!-- 7. MIDDLE CENTER CIRCULAR COMPLICATION (108x108, dead-centre 225,225) -->
+        <!-- 7. MIDDLE CENTER CIRCULAR COMPLICATION (116x116, dead-centre 225,225) -->
         <ComplicationSlot
             slotId="106"
             displayName="Middle Center Circle"
             supportedTypes="RANGED_VALUE SHORT_TEXT SMALL_IMAGE EMPTY"
-            x="171" y="171" width="108" height="108">
+            x="167" y="167" width="116" height="116">
             <DefaultProviderPolicy
                 defaultSystemProvider="UNREAD_NOTIFICATION_COUNT"
                 defaultSystemProviderType="SHORT_TEXT"/>
-            <BoundingOval x="0" y="0" width="108" height="108"/>
+            <BoundingOval x="0" y="0" width="116" height="116"/>
 
             <Complication type="RANGED_VALUE">
-                <PartDraw x="0" y="0" width="108" height="108">
+                <PartDraw x="0" y="0" width="116" height="116">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
-                    <Ellipse x="0" y="0" width="108" height="108">
+                    <Ellipse x="0" y="0" width="116" height="116">
                         <Fill color="#090D14"/>
                         <Stroke color="#18202C" thickness="1"/>
                     </Ellipse>
-                    <Arc centerX="54" centerY="54" width="94" height="94"
+                    <Arc centerX="58" centerY="58" width="102" height="102"
                          startAngle="225" endAngle="495" direction="CLOCKWISE">
                         <Stroke color="#111620" thickness="3.8" cap="ROUND"/>
                     </Arc>
                 </PartDraw>
-                <PartDraw x="0" y="0" width="108" height="108">
+                <PartDraw x="0" y="0" width="116" height="116">
                     <Variant mode="AMBIENT" target="alpha" value="115"/>
-                    <Arc centerX="54" centerY="54" width="94" height="94"
+                    <Arc centerX="58" centerY="58" width="102" height="102"
                          startAngle="225"
                          endAngle="225"
                          direction="CLOCKWISE">
@@ -710,112 +710,112 @@
                         <Transform target="endAngle" value="225 + 270 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / max(1, [COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.04, 1)"/>
                     </Arc>
                 </PartDraw>
-                <PartText x="10" y="36" width="88" height="34">
+                <PartText x="8" y="35" width="100" height="40">
                     <Variant mode="AMBIENT" target="alpha" value="130"/>
                     <Text align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="26" weight="BOLD" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+                        <Font family="SYNC_TO_DEVICE" size="31" weight="BOLD" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                     </Text>
                 </PartText>
-                <PartText x="17" y="75" width="74" height="18">
+                <PartText x="14" y="78" width="88" height="22">
                     <Variant mode="AMBIENT" target="alpha" value="110"/>
                     <Text align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="10" weight="BOLD" color="[CONFIGURATION.theme_accent.0]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
+                        <Font family="SYNC_TO_DEVICE" size="14" weight="BOLD" color="[CONFIGURATION.theme_accent.0]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
                     </Text>
                 </PartText>
             </Complication>
 
             <Complication type="SHORT_TEXT">
-                <PartDraw x="0" y="0" width="108" height="108">
+                <PartDraw x="0" y="0" width="116" height="116">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
-                    <Ellipse x="0" y="0" width="108" height="108">
+                    <Ellipse x="0" y="0" width="116" height="116">
                         <Fill color="#090D14"/>
                         <Stroke color="#18202C" thickness="1"/>
                     </Ellipse>
-                    <Arc centerX="54" centerY="54" width="94" height="94"
+                    <Arc centerX="58" centerY="58" width="102" height="102"
                          startAngle="225" endAngle="495" direction="CLOCKWISE">
                         <Stroke color="#111620" thickness="3.8" cap="ROUND"/>
                     </Arc>
                 </PartDraw>
-                <PartText x="10" y="36" width="88" height="34">
+                <PartText x="8" y="35" width="100" height="40">
                     <Variant mode="AMBIENT" target="alpha" value="130"/>
                     <Text align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="26" weight="BOLD" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+                        <Font family="SYNC_TO_DEVICE" size="31" weight="BOLD" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                     </Text>
                 </PartText>
-                <PartText x="17" y="75" width="74" height="18">
+                <PartText x="14" y="78" width="88" height="22">
                     <Variant mode="AMBIENT" target="alpha" value="110"/>
                     <Text align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="10" weight="BOLD" color="[CONFIGURATION.theme_accent.0]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
+                        <Font family="SYNC_TO_DEVICE" size="14" weight="BOLD" color="[CONFIGURATION.theme_accent.0]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
                     </Text>
                 </PartText>
             </Complication>
             <Complication type="SMALL_IMAGE">
                 <!-- Photo / icon cropped to the circle (e.g. favourite contact); hidden in AOD -->
-                <Group name="photo_106" x="0" y="0" width="108" height="108">
+                <Group name="photo_106" x="0" y="0" width="116" height="116">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
-                    <PartDraw x="0" y="0" width="108" height="108" renderMode="MASK">
-                        <Ellipse x="3" y="3" width="102" height="102">
+                    <PartDraw x="0" y="0" width="116" height="116" renderMode="MASK">
+                        <Ellipse x="3" y="3" width="110" height="110">
                             <Fill color="#FFFFFF"/>
                         </Ellipse>
                     </PartDraw>
-                    <PartImage x="3" y="3" width="102" height="102">
+                    <PartImage x="3" y="3" width="110" height="110">
                         <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
                     </PartImage>
                 </Group>
-                <PartDraw x="0" y="0" width="108" height="108">
+                <PartDraw x="0" y="0" width="116" height="116">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
-                    <Ellipse x="2" y="2" width="104" height="104">
+                    <Ellipse x="2" y="2" width="112" height="112">
                         <Stroke color="[CONFIGURATION.theme_accent.0]" thickness="2"/>
                     </Ellipse>
                 </PartDraw>
             </Complication>
             <Complication type="EMPTY">
-                <PartDraw x="0" y="0" width="108" height="108">
+                <PartDraw x="0" y="0" width="116" height="116">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
-                    <Ellipse x="0" y="0" width="108" height="108">
+                    <Ellipse x="0" y="0" width="116" height="116">
                         <Fill color="#090D14"/>
                         <Stroke color="#18202C" thickness="1"/>
                     </Ellipse>
-                    <Arc centerX="54" centerY="54" width="94" height="94"
+                    <Arc centerX="58" centerY="58" width="102" height="102"
                          startAngle="225" endAngle="495" direction="CLOCKWISE">
                         <Stroke color="#111620" thickness="3.8" cap="ROUND"/>
                     </Arc>
                 </PartDraw>
-                <PartText x="10" y="36" width="88" height="34">
+                <PartText x="8" y="35" width="100" height="40">
                     <Variant mode="AMBIENT" target="alpha" value="80"/>
                     <Text align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="26" weight="BOLD" color="#56647A">--</Font>
+                        <Font family="SYNC_TO_DEVICE" size="31" weight="BOLD" color="#56647A">--</Font>
                     </Text>
                 </PartText>
             </Complication>
         </ComplicationSlot>
 
-        <!-- 8. MIDDLE RIGHT CIRCULAR COMPLICATION (108x108, vertically centered cy=225) -->
+        <!-- 8. MIDDLE RIGHT CIRCULAR COMPLICATION (116x116, vertically centered cy=225) -->
         <ComplicationSlot
             slotId="107"
             displayName="Middle Right Circle"
             supportedTypes="RANGED_VALUE SHORT_TEXT SMALL_IMAGE EMPTY"
-            x="287" y="171" width="108" height="108">
+            x="287" y="167" width="116" height="116">
             <DefaultProviderPolicy
                 defaultSystemProvider="STEP_COUNT"
                 defaultSystemProviderType="RANGED_VALUE"/>
-            <BoundingOval x="0" y="0" width="108" height="108"/>
+            <BoundingOval x="0" y="0" width="116" height="116"/>
 
             <Complication type="RANGED_VALUE">
-                <PartDraw x="0" y="0" width="108" height="108">
+                <PartDraw x="0" y="0" width="116" height="116">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
-                    <Ellipse x="0" y="0" width="108" height="108">
+                    <Ellipse x="0" y="0" width="116" height="116">
                         <Fill color="#090D14"/>
                         <Stroke color="#18202C" thickness="1"/>
                     </Ellipse>
-                    <Arc centerX="54" centerY="54" width="94" height="94"
+                    <Arc centerX="58" centerY="58" width="102" height="102"
                          startAngle="225" endAngle="495" direction="CLOCKWISE">
                         <Stroke color="#111620" thickness="3.8" cap="ROUND"/>
                     </Arc>
                 </PartDraw>
-                <PartDraw x="0" y="0" width="108" height="108">
+                <PartDraw x="0" y="0" width="116" height="116">
                     <Variant mode="AMBIENT" target="alpha" value="115"/>
-                    <Arc centerX="54" centerY="54" width="94" height="94"
+                    <Arc centerX="58" centerY="58" width="102" height="102"
                          startAngle="225"
                          endAngle="225"
                          direction="CLOCKWISE">
@@ -823,85 +823,85 @@
                         <Transform target="endAngle" value="225 + 270 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / max(1, [COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.04, 1)"/>
                     </Arc>
                 </PartDraw>
-                <PartText x="10" y="36" width="88" height="34">
+                <PartText x="8" y="35" width="100" height="40">
                     <Variant mode="AMBIENT" target="alpha" value="130"/>
                     <Text align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="26" weight="BOLD" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+                        <Font family="SYNC_TO_DEVICE" size="31" weight="BOLD" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
                     </Text>
                 </PartText>
-                <PartText x="17" y="75" width="74" height="18">
+                <PartText x="14" y="78" width="88" height="22">
                     <Variant mode="AMBIENT" target="alpha" value="110"/>
                     <Text align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="10" weight="BOLD" color="[CONFIGURATION.theme_accent.2]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
+                        <Font family="SYNC_TO_DEVICE" size="14" weight="BOLD" color="[CONFIGURATION.theme_accent.2]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
                     </Text>
                 </PartText>
             </Complication>
             <Complication type="SMALL_IMAGE">
                 <!-- Photo / icon cropped to the circle (e.g. favourite contact); hidden in AOD -->
-                <Group name="photo_107" x="0" y="0" width="108" height="108">
+                <Group name="photo_107" x="0" y="0" width="116" height="116">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
-                    <PartDraw x="0" y="0" width="108" height="108" renderMode="MASK">
-                        <Ellipse x="3" y="3" width="102" height="102">
+                    <PartDraw x="0" y="0" width="116" height="116" renderMode="MASK">
+                        <Ellipse x="3" y="3" width="110" height="110">
                             <Fill color="#FFFFFF"/>
                         </Ellipse>
                     </PartDraw>
-                    <PartImage x="3" y="3" width="102" height="102">
+                    <PartImage x="3" y="3" width="110" height="110">
                         <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
                     </PartImage>
                 </Group>
-                <PartDraw x="0" y="0" width="108" height="108">
+                <PartDraw x="0" y="0" width="116" height="116">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
-                    <Ellipse x="2" y="2" width="104" height="104">
+                    <Ellipse x="2" y="2" width="112" height="112">
                         <Stroke color="[CONFIGURATION.theme_accent.2]" thickness="2"/>
                     </Ellipse>
                 </PartDraw>
             </Complication>
             <Complication type="EMPTY">
-                <PartDraw x="0" y="0" width="108" height="108">
+                <PartDraw x="0" y="0" width="116" height="116">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
-                    <Ellipse x="0" y="0" width="108" height="108">
+                    <Ellipse x="0" y="0" width="116" height="116">
                         <Fill color="#090D14"/>
                         <Stroke color="#18202C" thickness="1"/>
                     </Ellipse>
-                    <Arc centerX="54" centerY="54" width="94" height="94"
+                    <Arc centerX="58" centerY="58" width="102" height="102"
                          startAngle="225" endAngle="495" direction="CLOCKWISE">
                         <Stroke color="#111620" thickness="3.8" cap="ROUND"/>
                     </Arc>
                 </PartDraw>
-                <PartText x="10" y="36" width="88" height="34">
+                <PartText x="8" y="35" width="100" height="40">
                     <Variant mode="AMBIENT" target="alpha" value="80"/>
                     <Text align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="26" weight="BOLD" color="#56647A">--</Font>
+                        <Font family="SYNC_TO_DEVICE" size="31" weight="BOLD" color="#56647A">--</Font>
                     </Text>
                 </PartText>
             </Complication>
         </ComplicationSlot>
 
         <!-- ================= BOTTOM SINGLE-LINE TIME (WITH SECONDS) + DAY/DATE BELOW ================= -->
-        <!-- Active: HH:MM (74pt) + :SS (44pt) -->
-        <PartText x="45" y="288" width="360" height="62">
+        <!-- Active: HH:MM (68pt) + :SS (40pt) -->
+        <PartText x="45" y="288" width="360" height="72">
             <Variant mode="AMBIENT" target="alpha" value="0"/>
             <Text align="CENTER">
-                <Font family="SYNC_TO_DEVICE" size="60" weight="EXTRA_BOLD" color="[CONFIGURATION.theme_accent.0]"><Template>%s<Parameter expression="[HOUR_0_23_Z]"/></Template></Font>
-                <Font family="SYNC_TO_DEVICE" size="60" weight="EXTRA_BOLD" color="[CONFIGURATION.theme_accent.0]"><Template>:%s<Parameter expression="[MINUTE_Z]"/></Template></Font>
-                <Font family="SYNC_TO_DEVICE" size="36" weight="BOLD" color="[CONFIGURATION.theme_accent.0]"><Template>:%s<Parameter expression="[SECOND_Z]"/></Template></Font>
+                <Font family="SYNC_TO_DEVICE" size="68" weight="EXTRA_BOLD" color="[CONFIGURATION.theme_accent.0]"><Template>%s<Parameter expression="[HOUR_0_23_Z]"/></Template></Font>
+                <Font family="SYNC_TO_DEVICE" size="68" weight="EXTRA_BOLD" color="[CONFIGURATION.theme_accent.0]"><Template>:%s<Parameter expression="[MINUTE_Z]"/></Template></Font>
+                <Font family="SYNC_TO_DEVICE" size="40" weight="BOLD" color="[CONFIGURATION.theme_accent.0]"><Template>:%s<Parameter expression="[SECOND_Z]"/></Template></Font>
             </Text>
         </PartText>
 
         <!-- Ambient: HH:MM only (centered cleanly without 1Hz seconds) -->
-        <PartText x="45" y="288" width="360" height="62" alpha="0">
+        <PartText x="45" y="288" width="360" height="72" alpha="0">
             <Variant mode="AMBIENT" target="alpha" value="130"/>
             <Text align="CENTER">
-                <Font family="SYNC_TO_DEVICE" size="60" weight="EXTRA_BOLD" color="[CONFIGURATION.theme_accent.0]"><Template>%s<Parameter expression="[HOUR_0_23_Z]"/></Template></Font>
-                <Font family="SYNC_TO_DEVICE" size="60" weight="EXTRA_BOLD" color="[CONFIGURATION.theme_accent.0]"><Template>:%s<Parameter expression="[MINUTE_Z]"/></Template></Font>
+                <Font family="SYNC_TO_DEVICE" size="68" weight="EXTRA_BOLD" color="[CONFIGURATION.theme_accent.0]"><Template>%s<Parameter expression="[HOUR_0_23_Z]"/></Template></Font>
+                <Font family="SYNC_TO_DEVICE" size="68" weight="EXTRA_BOLD" color="[CONFIGURATION.theme_accent.0]"><Template>:%s<Parameter expression="[MINUTE_Z]"/></Template></Font>
             </Text>
         </PartText>
 
         <!-- Day / Date Below Time -->
-        <PartText x="145" y="350" width="160" height="24">
+        <PartText x="125" y="360" width="200" height="30">
             <Variant mode="AMBIENT" target="alpha" value="115"/>
             <Text align="CENTER">
-                <Font family="SYNC_TO_DEVICE" size="11.5" weight="BOLD" color="#A9B6C8"><Upper><Template>%s · %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY_Z]"/><Parameter expression="[MONTH_S]"/></Template></Upper></Font>
+                <Font family="SYNC_TO_DEVICE" size="16" weight="BOLD" color="#A9B6C8"><Upper><Template>%s · %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY_Z]"/><Parameter expression="[MONTH_S]"/></Template></Upper></Font>
             </Text>
         </PartText>
 

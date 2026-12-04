@@ -522,10 +522,10 @@
 
               <!-- AMOLED Pure Pitch Black Background -->
               <rect width="450" height="450" fill="#000000" />
-              <circle class="active-only" cx="225" cy="225" r="182" fill="url(#centerAura)" />
+              <circle class="active-only" cx="225" cy="225" r="190" fill="url(#centerAura)" />
 
-              <!-- Subtle Inner Stealth Frame Ring (R=178) -->
-              <circle class="active-only" cx="225" cy="225" r="178"
+              <!-- Subtle Inner Stealth Frame Ring (R=186) -->
+              <circle class="active-only" cx="225" cy="225" r="186"
                       fill="none" stroke="var(--inner-ring)" stroke-width="1" stroke-dasharray="2 4" />
 
               <!-- Architectural Quadrant Dividers at 12, 3, 6, 9 -->
@@ -537,7 +537,7 @@
               </g>
 
               <!-- ================= 4 CONCENTRIC RIM QUADRANTS ================= -->
-              <!-- Text sits at R=209 (dominant-baseline=central); Progress track sits cleanly inside at R=192 -->
+              <!-- Text sits at R=211 (dominant-baseline=central); Progress track sits cleanly inside at R=195 -->
 
               <!-- 1. QUADRANT 4 (Top-Left: 9:00 - 12:00): Watch Battery -->
               <g id="compRimQ4">
@@ -546,7 +546,7 @@
                 <circle id="trackDotWatch" class="active-only" r="2.6" fill="#ffffff" filter="url(#subtleGlow)" />
 
 
-                <text font-family="'JetBrains Mono', 'SF Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="0.9" dominant-baseline="central">
+                <text font-family="'JetBrains Mono', 'SF Mono', monospace" font-size="14" font-weight="700" letter-spacing="0.9" dominant-baseline="central">
                   <textPath href="#pathRimQ4" startOffset="50%" text-anchor="middle" id="textQ4">
                     <tspan fill="var(--accent)">W</tspan> <tspan fill="var(--hour-color)">84%</tspan> <tspan fill="var(--rim-subtext)">·</tspan> <tspan fill="var(--accent-secondary)">P</tspan> <tspan fill="var(--hour-color)">76%</tspan>
                   </textPath>
@@ -558,7 +558,7 @@
                 <path id="trackBgQ1" class="active-only" fill="none" stroke="var(--track-bg)" stroke-width="2.6" stroke-linecap="round" />
                 <path id="trackFillQ1" class="dim-in-aod" fill="none" stroke="var(--accent-secondary)" stroke-width="2.8" stroke-linecap="round" />
                 <circle id="trackDotQ1" class="active-only" r="2.6" fill="var(--accent-secondary)" />
-                <text font-family="'JetBrains Mono', 'SF Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1" dominant-baseline="central">
+                <text font-family="'JetBrains Mono', 'SF Mono', monospace" font-size="14" font-weight="700" letter-spacing="1" dominant-baseline="central">
                   <textPath href="#pathRimQ1" startOffset="50%" text-anchor="middle" id="textQ1">
                     <tspan fill="var(--accent)">14:30</tspan> <tspan fill="var(--hour-color)">TEAM REVIEW</tspan> <tspan fill="var(--rim-subtext)">· 45M</tspan>
                   </textPath>
@@ -570,7 +570,7 @@
                 <path id="trackBgQ3" class="active-only" fill="none" stroke="var(--track-bg)" stroke-width="2.6" stroke-linecap="round" />
                 <path id="trackFillQ3" class="dim-in-aod" fill="none" stroke="var(--accent)" stroke-width="2.8" stroke-linecap="round" />
                 <circle id="trackDotQ3" class="active-only" r="2.6" fill="#ffffff" />
-                <text font-family="'JetBrains Mono', 'SF Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1" dominant-baseline="central">
+                <text font-family="'JetBrains Mono', 'SF Mono', monospace" font-size="14" font-weight="700" letter-spacing="1" dominant-baseline="central">
                   <textPath href="#pathRimQ3" startOffset="50%" text-anchor="middle" id="textQ3">
                     <tspan fill="var(--hour-color)">21°C</tspan> <tspan fill="var(--accent)">CLEAR</tspan> <tspan fill="var(--rim-subtext)">· H24 L16</tspan>
                   </textPath>
@@ -582,7 +582,7 @@
                 <path id="trackBgQ2" class="active-only" fill="none" stroke="var(--track-bg)" stroke-width="2.6" stroke-linecap="round" />
                 <path id="trackFillQ2" class="dim-in-aod" fill="none" stroke="var(--accent-warm)" stroke-width="2.8" stroke-linecap="round" />
                 <circle id="trackDotQ2" class="active-only" r="2.6" fill="var(--accent-warm)" />
-                <text font-family="'JetBrains Mono', 'SF Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1" dominant-baseline="central">
+                <text font-family="'JetBrains Mono', 'SF Mono', monospace" font-size="14" font-weight="700" letter-spacing="1" dominant-baseline="central">
                   <textPath href="#pathRimQ2" startOffset="50%" text-anchor="middle" id="textQ2">
                     <tspan fill="var(--accent-warm)">SUNSET</tspan> <tspan fill="var(--hour-color)">18:42</tspan> <tspan fill="var(--rim-subtext)">· 3H 14M</tspan>
                   </textPath>
@@ -595,7 +595,7 @@
                 <!-- Top Radial Complication Arch (Slot 104: Fills upper crescent above centered circles) -->
                 <g id="compTopRadial">
                   <path id="topRadialSector" class="active-only" fill="#090d14" stroke="#18202c" stroke-width="1.2" stroke-linejoin="round" />
-                  <text font-family="'JetBrains Mono', monospace" font-size="9" font-weight="700" letter-spacing="1.2" dominant-baseline="central">
+                  <text font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700" letter-spacing="1.2" dominant-baseline="central">
                     <textPath href="#pathTopTitle" startOffset="50%" text-anchor="middle" id="topRadialTitle" fill="var(--rim-text)">
                       AIR QUALITY · 1016 hPa
                     </textPath>
@@ -604,65 +604,65 @@
                   <g id="topRadialTicks" class="active-only"></g>
                   <path id="topRadialFill" class="dim-in-aod" fill="none" stroke="var(--accent)" stroke-width="5.5" stroke-linecap="round" />
                   <circle id="topRadialDot" class="active-only" r="3.2" fill="#ffffff" filter="url(#subtleGlow)" />
-                  <text id="topRadialVal" x="225" y="134"
+                  <text id="topRadialVal" x="225" y="125"
                         fill="var(--hour-color)"
                         font-family="'Outfit', sans-serif"
-                        font-size="24" font-weight="700" letter-spacing="0.5" text-anchor="middle">24 · GOOD</text>
-                  <text font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700" letter-spacing="0.6" dominant-baseline="central">
+                        font-size="30" font-weight="700" letter-spacing="0.5" text-anchor="middle">24 · GOOD</text>
+                  <text font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="0.6" dominant-baseline="central">
                     <textPath href="#pathTopSub" startOffset="50%" text-anchor="middle" id="topRadialSub" fill="var(--rim-subtext)">
                       BARO STEADY · CLEAN
                     </textPath>
                   </text>
                 </g>
 
-                <!-- 3 Middle Circular Complications (Vertically Centered at cy = 225, r = 54, filling the inner width) -->
+                <!-- 3 Middle Circular Complications (Vertically Centered at cy = 225, r = 58, filling the inner width) -->
                 <!-- Left Circle (Slot 105: Humidity) -->
-                <g id="compCircleLeft" transform="translate(109, 225)">
-                  <circle class="active-only" cx="0" cy="0" r="54" fill="#090d14" stroke="#18202c" stroke-width="1" />
+                <g id="compCircleLeft" transform="translate(105, 225)">
+                  <circle class="active-only" cx="0" cy="0" r="58" fill="#090d14" stroke="#18202c" stroke-width="1" />
                   <path id="cBgLeft" class="active-only" fill="none" stroke="var(--track-bg)" stroke-width="3.8" stroke-linecap="round" />
                   <path id="cFillLeft" class="dim-in-aod" fill="none" stroke="var(--accent-secondary)" stroke-width="3.8" stroke-linecap="round" />
                   <circle id="cDotLeft" class="active-only" r="2.6" fill="#ffffff" />
-                  <text id="cSubLeft" x="0" y="-24" fill="var(--rim-subtext)" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700" letter-spacing="1" text-anchor="middle">RH</text>
-                  <text id="cValLeft" x="0" y="5" fill="var(--hour-color)" font-family="'Outfit', sans-serif" font-size="27" font-weight="700" text-anchor="middle">48%</text>
-                  <text id="cLblLeft" x="0" y="39" fill="var(--accent-secondary)" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="1.2" text-anchor="middle">HUM</text>
+                  <text id="cSubLeft" x="0" y="-27" fill="var(--rim-subtext)" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" letter-spacing="1" text-anchor="middle">RH</text>
+                  <text id="cValLeft" x="0" y="7" fill="var(--hour-color)" font-family="'Outfit', sans-serif" font-size="31" font-weight="700" text-anchor="middle">48%</text>
+                  <text id="cLblLeft" x="0" y="44" fill="var(--accent-secondary)" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700" letter-spacing="1.2" text-anchor="middle">HUM</text>
                 </g>
 
                 <!-- Center Circle (Slot 106: UV Index) -->
                 <g id="compCircleCenter" transform="translate(225, 225)">
-                  <circle class="active-only" cx="0" cy="0" r="54" fill="#090d14" stroke="#18202c" stroke-width="1" />
+                  <circle class="active-only" cx="0" cy="0" r="58" fill="#090d14" stroke="#18202c" stroke-width="1" />
                   <path id="cBgCenter" class="active-only" fill="none" stroke="var(--track-bg)" stroke-width="3.8" stroke-linecap="round" />
                   <path id="cFillCenter" class="dim-in-aod" fill="none" stroke="var(--accent)" stroke-width="3.8" stroke-linecap="round" />
                   <circle id="cDotCenter" class="active-only" r="2.6" fill="#ffffff" filter="url(#subtleGlow)" />
-                  <text id="cSubCenter" x="0" y="-24" fill="var(--rim-subtext)" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700" letter-spacing="1" text-anchor="middle">MOD</text>
-                  <text id="cValCenter" x="0" y="5" fill="var(--hour-color)" font-family="'Outfit', sans-serif" font-size="27" font-weight="700" text-anchor="middle">03</text>
-                  <text id="cLblCenter" x="0" y="39" fill="var(--accent)" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="1.2" text-anchor="middle">UV</text>
+                  <text id="cSubCenter" x="0" y="-27" fill="var(--rim-subtext)" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" letter-spacing="1" text-anchor="middle">MOD</text>
+                  <text id="cValCenter" x="0" y="7" fill="var(--hour-color)" font-family="'Outfit', sans-serif" font-size="31" font-weight="700" text-anchor="middle">03</text>
+                  <text id="cLblCenter" x="0" y="44" fill="var(--accent)" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700" letter-spacing="1.2" text-anchor="middle">UV</text>
                 </g>
 
                 <!-- Right Circle (Slot 107: Wind) -->
-                <g id="compCircleRight" transform="translate(341, 225)">
-                  <circle class="active-only" cx="0" cy="0" r="54" fill="#090d14" stroke="#18202c" stroke-width="1" />
+                <g id="compCircleRight" transform="translate(345, 225)">
+                  <circle class="active-only" cx="0" cy="0" r="58" fill="#090d14" stroke="#18202c" stroke-width="1" />
                   <path id="cBgRight" class="active-only" fill="none" stroke="var(--track-bg)" stroke-width="3.8" stroke-linecap="round" />
                   <path id="cFillRight" class="dim-in-aod" fill="none" stroke="var(--accent-warm)" stroke-width="3.8" stroke-linecap="round" />
                   <circle id="cDotRight" class="active-only" r="2.6" fill="#ffffff" />
-                  <text id="cSubRight" x="0" y="-24" fill="var(--rim-subtext)" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700" letter-spacing="1" text-anchor="middle">NW</text>
-                  <text id="cValRight" x="0" y="5" fill="var(--hour-color)" font-family="'Outfit', sans-serif" font-size="27" font-weight="700" text-anchor="middle">14</text>
-                  <text id="cLblRight" x="0" y="39" fill="var(--accent-warm)" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="1.2" text-anchor="middle">WIND</text>
+                  <text id="cSubRight" x="0" y="-27" fill="var(--rim-subtext)" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" letter-spacing="1" text-anchor="middle">NW</text>
+                  <text id="cValRight" x="0" y="7" fill="var(--hour-color)" font-family="'Outfit', sans-serif" font-size="31" font-weight="700" text-anchor="middle">14</text>
+                  <text id="cLblRight" x="0" y="44" fill="var(--accent-warm)" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700" letter-spacing="1.2" text-anchor="middle">WIND</text>
                 </g>
 
                 <!-- Single-Line Digital Time with Seconds at Bottom -->
-                <text id="singleLineTime" x="225" y="340"
-                      font-size="60"
+                <text id="singleLineTime" x="225" y="349"
+                      font-size="68"
                       font-weight="800"
                       font-family="'Outfit', -apple-system, 'SF Pro Display', sans-serif"
                       letter-spacing="-2px"
                       style="font-variant-numeric: tabular-nums;"
-                      text-anchor="middle"><tspan id="stackedHours" fill="var(--time-hour-fill)" stroke="var(--hour-stroke)" stroke-width="2" stroke-linejoin="round">10</tspan><tspan id="timeColon" fill="var(--accent)" stroke="var(--minute-stroke)" stroke-width="1.6">:</tspan><tspan id="stackedMinutes" fill="var(--minute-color)" stroke="var(--minute-stroke)" stroke-width="2" stroke-linejoin="round">42</tspan><tspan id="timeSeconds" class="aod-hide" font-size="36" font-weight="700" fill="var(--accent)" dx="2">:18</tspan></text>
+                      text-anchor="middle"><tspan id="stackedHours" fill="var(--time-hour-fill)" stroke="var(--hour-stroke)" stroke-width="2" stroke-linejoin="round">10</tspan><tspan id="timeColon" fill="var(--accent)" stroke="var(--minute-stroke)" stroke-width="1.6">:</tspan><tspan id="stackedMinutes" fill="var(--minute-color)" stroke="var(--minute-stroke)" stroke-width="2" stroke-linejoin="round">42</tspan><tspan id="timeSeconds" class="aod-hide" font-size="40" font-weight="700" fill="var(--accent)" dx="2">:18</tspan></text>
 
                 <!-- Day / Date Below Time -->
-                <text id="dateText" x="225" y="366"
+                <text id="dateText" x="225" y="381"
                       fill="var(--date-color)"
                       font-family="'JetBrains Mono', monospace"
-                      font-size="11" font-weight="700" letter-spacing="2" text-anchor="middle">
+                      font-size="16" font-weight="700" letter-spacing="2" text-anchor="middle">
                   THU · 03 DEC
                 </text>
               </g>
@@ -791,15 +791,15 @@
       return `M ${o1.x},${o1.y} A ${rOuter},${rOuter} 0 ${largeArc},1 ${o2.x},${o2.y} L ${i2.x},${i2.y} A ${rInner},${rInner} 0 ${largeArc},0 ${i1.x},${i1.y} Z`;
     }
 
-    // Setup Top Radial Complication Fan (304° -> 56°, R=60..170)
-    // Fills the full upper region: outer edge hugs the R=178 frame ring, inner edge
+    // Setup Top Radial Complication Fan (304° -> 56°, R=70..184)
+    // Fills the full upper region: outer edge hugs the R=186 frame ring, inner edge
     // clears the centered middle circle (r=44), side edges clear the left/right circles.
     const TOP_START = 304, TOP_END = 416;            // sector bounds
     const TOP_G_START = 310, TOP_G_SPAN = 100;       // gauge bounds (310 -> 410)
-    const R_TOP_GAUGE = 132;
-    document.getElementById('topRadialSector').setAttribute('d', describeAnnularSector(CX, CY, 60, 170, TOP_START, TOP_END));
-    document.getElementById('pathTopTitle').setAttribute('d', describeArc(155, TOP_G_START, TOP_G_START + TOP_G_SPAN, 1));
-    document.getElementById('pathTopSub').setAttribute('d', describeArc(74, 306, 414, 1));
+    const R_TOP_GAUGE = 146;
+    document.getElementById('topRadialSector').setAttribute('d', describeAnnularSector(CX, CY, 70, 184, TOP_START, TOP_END));
+    document.getElementById('pathTopTitle').setAttribute('d', describeArc(170, TOP_G_START, TOP_G_START + TOP_G_SPAN, 1));
+    document.getElementById('pathTopSub').setAttribute('d', describeArc(83, 306, 414, 1));
     document.getElementById('topRadialBg').setAttribute('d', describeArc(R_TOP_GAUGE, TOP_G_START, TOP_G_START + TOP_G_SPAN, 1));
 
     const topRadialTicks = document.getElementById('topRadialTicks');
@@ -819,21 +819,21 @@
     }
 
     // Setup 3 Middle Circular Complication Gauge Backgrounds (270° arc: 225° -> 135° CW)
-    const R_SUBDIAL = 47;
+    const R_SUBDIAL = 51;
     ['cBgLeft', 'cBgCenter', 'cBgRight'].forEach(id => {
       document.getElementById(id).setAttribute('d', describeArcAt(0, 0, R_SUBDIAL, 225, 495, 1));
     });
 
-    // 1. Setup Exact Concentric Rim Text Paths (R = 209, expanded without outer ticks)
-    const R_TEXT = 209;
+    // 1. Setup Exact Concentric Rim Text Paths (R = 211, expanded without outer ticks)
+    const R_TEXT = 211;
     document.getElementById('pathRimQ4').setAttribute('d', describeArc(R_TEXT, 277, 353, 1));
     document.getElementById('pathRimQ1').setAttribute('d', describeArc(R_TEXT, 7, 83, 1));
     document.getElementById('pathRimQ3').setAttribute('d', describeArc(R_TEXT, 263, 187, 0));
     document.getElementById('pathRimQ2').setAttribute('d', describeArc(R_TEXT, 173, 97, 0));
 
-    // 2. Setup Inner Precision Track Backgrounds (R = 192)
+    // 2. Setup Inner Precision Track Backgrounds (R = 195)
     // Q4: Watch battery across the full quadrant (277..353)
-    const R_TRACK = 192;
+    const R_TRACK = 195;
     document.getElementById('trackBgWatch').setAttribute('d', describeArc(R_TRACK, 277, 353, 1));
     document.getElementById('trackBgQ1').setAttribute('d', describeArc(R_TRACK, 7, 83, 1));
     document.getElementById('trackBgQ3').setAttribute('d', describeArc(R_TRACK, 263, 187, 0));

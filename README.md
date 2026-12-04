@@ -10,15 +10,15 @@
 **AETHER RIM** maximizes the 450 × 450 circular AMOLED canvas with 8 customizable complication slots (the Watch Face Format maximum) and a bottom time-and-date block:
 
 1. **Expanded Concentric Outer Ring**:
-   - **Curved Rim Typography (`R = 209`)**: Both top (`CLOCKWISE`) and bottom (`COUNTER_CLOCKWISE`) labels sit cleanly near the screen edge (`10.5pt`), sharing the exact radial centerline (`dominant-baseline="central"`) for 100% upright left-to-right readability.
-   - **Progress Tracks (`R = 192`)**: Quadrant progress arcs sit cleanly inside the curved text ring with cardinal sector dividers at 12, 3, 6, and 9 (`R = 188–217`).
+   - **Curved Rim Typography (`R = 211`)**: Both top (`CLOCKWISE`) and bottom (`COUNTER_CLOCKWISE`) labels sit cleanly near the screen edge (`14pt`), sharing the exact radial centerline (`dominant-baseline="central"`) for 100% upright left-to-right readability.
+   - **Progress Tracks (`R = 195`)**: Quadrant progress arcs sit cleanly inside the curved text ring with cardinal sector dividers at 12, 3, 6, and 9 (`R = 188–217`).
    - **Watch Battery (Q4)**: Top-left (`277°–353°`) shows the watch battery across the full quadrant (`BATT 84%`).
-   - **Inner Frame Ring (`R = 178`)**: Subtle dashed boundary enclosing the expanded interior (`356px` usable diameter).
+   - **Inner Frame Ring (`R = 186`)**: Subtle dashed boundary enclosing the expanded interior (`372px` usable diameter).
 2. **Interior Layout (Top-to-Bottom)**:
-   - **Top Radial Fan (Slot 104)**: Annular sector `R = 60–170`, `304°–56°`, filling the whole upper region above the circles, with a `100°` gauge arc at `R = 132`, a curved title on the outer edge, and a large centered value (`AIR QUALITY · 24 GOOD` in preview / `WORLD_CLOCK` default in WFF).
-   - **3 Middle Circular Complications (`cy = 225`, vertically centered, `r = 54px`, spanning the full inner width)**: Three `108 × 108px` sub-dial gauges (`cx = 109, 225, 341`) with `270°` open-bottom progress arcs (`HUM 48%`, `UV 03`, `WIND 14` in preview).
-   - **Single-Line Time with Seconds (`y = 319`)**: `60pt` `HH:MM` paired with `36pt` live `:SS` seconds in Active mode (cleanly hidden in AOD to preserve minute-level refresh efficiency).
-   - **Day / Date Below Time (`y = 362`)**: `THU · 03 DEC` centered directly beneath the time.
+   - **Top Radial Fan (Slot 104)**: Annular sector `R = 70–184`, `304°–56°`, filling the whole upper region above the circles, with a `100°` gauge arc at `R = 146`, a curved title on the outer edge, and a large centered value (`AIR QUALITY · 24 GOOD` in preview / `WORLD_CLOCK` default in WFF).
+   - **3 Middle Circular Complications (`cy = 225`, vertically centered, `r = 58px`, spanning the full inner width)**: Three `116 × 116px` sub-dial gauges (`cx = 105, 225, 345`) with `270°` open-bottom progress arcs (`HUM 48%`, `UV 03`, `WIND 14` in preview).
+   - **Single-Line Time with Seconds (`y = 324`)**: `68pt` `HH:MM` paired with `40pt` live `:SS` seconds in Active mode (cleanly hidden in AOD to preserve minute-level refresh efficiency).
+   - **Day / Date Below Time (`y = 375`)**: `THU · 03 DEC` centered directly beneath the time.
 3. **Stealth Hollow AOD (< 3% OPR)**:
    - Ambient mode drops circular disc fills, track backgrounds, ambient glow, and live seconds, transitioning `HH:MM` into crisp `2.2px` hollow vector strokes on pure AMOLED `#000000`.
 
@@ -46,15 +46,15 @@ Open [`preview.html`](preview.html) in any browser to test:
 
 | Slot ID | Slot Name | Position / Bounds | Preview / Default |
 | :--- | :--- | :--- | :--- |
-| `100` | **Rim Q4 (Watch Battery)** | `277° – 353°` (CW), Text `R209`, Track `R192` | `WATCH_BATTERY` (`BATT 84%`) |
-| `101` | **Rim Q1 (Top-Right)** | `7° – 83°` (CW), Text `R209`, Track `R192` | `NEXT_EVENT` (`14:30 TEAM REVIEW · 45M`) |
-| `102` | **Rim Q2 (Bottom-Right)** | `173° – 97°` (CCW, Upright), Text `R209`, Track `R192` | `SUNRISE_SUNSET` (`SUNSET 18:42 · 3H 14M`) |
-| `103` | **Rim Q3 (Bottom-Left)** | `263° – 187°` (CCW, Upright), Text `R209`, Track `R192` | `WEATHER` (`21°C CLEAR · H24 L16`) |
-| `104` | **Top Radial Fan** | Sector `R 60–170`, `304°–56°` (gauge `R 132`) | `WORLD_CLOCK` / `AQI 24 GOOD · 1016 hPa` |
-| `105` | **Middle Left Circle** | Center `(109, 225)`, `108 × 108px` (`r = 54`) | `CHANCE_OF_PRECIPITATION` / `HUM 48%` |
-| `106` | **Middle Center Circle** | Center `(225, 225)`, `108 × 108px` (`r = 54`) | `UNREAD_NOTIFICATION_COUNT` / `UV 03` |
-| `107` | **Middle Right Circle** | Center `(341, 225)`, `108 × 108px` (`r = 54`) | `STEP_COUNT` / `WIND 14` |
-| **Core** | **Bottom Time & Day/Date** | Time `(225, 319)` (`60pt` + `36pt :SS`) · Date `(225, 362)` | `10:42:18` / `THU · 03 DEC` |
+| `100` | **Rim Q4 (Watch Battery)** | `277° – 353°` (CW), Text `R211`, Track `R195` | `WATCH_BATTERY` (`BATT 84%`) |
+| `101` | **Rim Q1 (Top-Right)** | `7° – 83°` (CW), Text `R211`, Track `R195` | `NEXT_EVENT` (`14:30 TEAM REVIEW · 45M`) |
+| `102` | **Rim Q2 (Bottom-Right)** | `173° – 97°` (CCW, Upright), Text `R211`, Track `R195` | `SUNRISE_SUNSET` (`SUNSET 18:42 · 3H 14M`) |
+| `103` | **Rim Q3 (Bottom-Left)** | `263° – 187°` (CCW, Upright), Text `R211`, Track `R195` | `WEATHER` (`21°C CLEAR · H24 L16`) |
+| `104` | **Top Radial Fan** | Sector `R 70–184`, `304°–56°` (gauge `R 146`) | `WORLD_CLOCK` / `AQI 24 GOOD · 1016 hPa` |
+| `105` | **Middle Left Circle** | Center `(105, 225)`, `116 × 116px` (`r = 58`) | `CHANCE_OF_PRECIPITATION` / `HUM 48%` |
+| `106` | **Middle Center Circle** | Center `(225, 225)`, `116 × 116px` (`r = 58`) | `UNREAD_NOTIFICATION_COUNT` / `UV 03` |
+| `107` | **Middle Right Circle** | Center `(345, 225)`, `116 × 116px` (`r = 58`) | `STEP_COUNT` / `WIND 14` |
+| **Core** | **Bottom Time & Day/Date** | Time `(225, 324)` (`68pt` + `40pt :SS`) · Date `(225, 375)` | `10:42:18` / `THU · 03 DEC` |
 
 ---
 
